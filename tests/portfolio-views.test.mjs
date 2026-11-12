@@ -79,6 +79,7 @@ test('App navigation selects notifications, clears selection only when leaving, 
   for (const prop of ['screenInteractive={screen}', 'screenInteractivePortrait={screenPortrait}', 'ref={deviceRef}', 'onContactFocusField={focusContactField}']) assert.ok(source.includes(prop))
   assert.equal((source.match(/<TechnologyLoopProvider>/g) || []).length, 1)
   assert.match(source, /deviceRef.current\?\.focusScreenElement\(element\)/)
+  assert.doesNotMatch(source, /portfolio-brand|primary-logo-transparent-graphite\.svg/, 'no floating corner logo')
 })
 
 test('shared CSS primitives expose the editorial frame and transparent notification image backing', () => {

@@ -17,7 +17,7 @@ src/features/foldfolio/   # Reusable device, public types, components, engine, h
 | --- | --- | --- |
 | Content/language | `P/types.ts`, `P/data/portfolio.ts`, relevant section file; `P/hooks/usePortfolioLanguage.ts` | [Data/language](PORTFOLIO.md#data-and-language) |
 | Portrait | `P/data/portrait.ts`, `P/components/Portrait.tsx` | [Portraits](PORTFOLIO.md#portraits) |
-| Personal brand/favicon | `public/LONG_Precision_L/README.md`, `index.html`, `src/app/App.tsx`, `P/styles/portfolio.css`; notification fallback in `P/components/PortfolioCover.tsx` | Use supplied SVGs unchanged; graphite transparent wordmark on the rain background, SVG favicon with ICO fallback. |
+| Personal brand/favicon | `public/LONG_Precision_L/README.md`, `index.html`; notification fallback in `P/components/PortfolioCover.tsx` | Use supplied SVGs unchanged; no floating corner wordmark. SVG favicon with ICO fallback. |
 | Fonts | `P/styles/portfolio.css`, `public/fonts/` | [Typography](PORTFOLIO.md#typography) |
 | View layout/navigation | `src/app/App.tsx`, `P/components/PortfolioScreen.tsx`, matching `views/*View.tsx` / `styles/<view>.css`, `P/lib/navigation.ts` | [Views](APP.md#views-and-navigation) |
 | Cover/notifications; reusable final | `P/components/PortfolioCover.tsx`, `P/data/labels.ts`; `P/components/PortfolioContact.tsx` | [Views](APP.md#views-and-navigation), [final](APP.md#about-and-reusable-final) |
@@ -29,7 +29,7 @@ src/features/foldfolio/   # Reusable device, public types, components, engine, h
 | Device settings/API | `src/app/config/device.ts`, `F/types.ts` | [API](DEVICE.md#api-and-integration) |
 | Focus/selection/navigation | `F/components/renderDevice.tsx`, `F/hooks/useSectionNavigation.ts`, `F/engine/navigation.ts` | [Interaction](DEVICE.md#interactive-surface-and-navigation) |
 | Cellular/Wi-Fi/status tint | `F/hooks/useSignalLevel.ts`, `F/components/renderDevice.tsx`, `F/engine/createFrameRenderer.ts` | [Status](DEVICE.md#status) |
-| Fold/scroll/geometry | `F/FoldfolioDevice.tsx`, `F/config/constants.ts`, `F/engine/createFrameRenderer.ts` | [Engine](DEVICE.md#animation-and-lifecycle) |
+| Fold/scroll/geometry; mobile viewport | `F/FoldfolioDevice.tsx`, `F/hooks/useDeviceViewport.ts`, `F/config/constants.ts`, `F/engine/createFrameRenderer.ts` | [Engine](DEVICE.md#animation-and-lifecycle); touch uses stable `svh`, desktop uses live viewport height. |
 | Intro/motion/snapshots/scenes | Relevant `F/hooks/usePageTransitions.ts`, `useAnimationLoop.ts`, `useScreenMotion.ts`, `useSceneImages.ts`; `F/engine/compositionMotion.ts`, `snapshots.ts`, `F/components/renderScenes.tsx` | [Engine](DEVICE.md#animation-and-lifecycle) |
 
 ## Supporting files

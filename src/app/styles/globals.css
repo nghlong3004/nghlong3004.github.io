@@ -26,6 +26,17 @@ body {
   background: #e9edef;
 }
 
+/* Cover the largest mobile viewport without rebuilding the rain canvas as
+   browser toolbars slide. The device separately fits the small viewport. */
+@media (pointer: coarse) {
+  @supports (height: 100lvh) {
+    .portfolio-rain {
+      bottom: auto;
+      height: 100lvh;
+    }
+  }
+}
+
 .portfolio-rain > span {
   color: #e9edef;
 }

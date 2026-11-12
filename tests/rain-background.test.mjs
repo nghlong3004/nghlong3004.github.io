@@ -26,6 +26,11 @@ test('rain retains the official Kokonut shader, uses bounded drops and owns clea
   assert.match(rain, /removeEventListener\("webglcontextrestored", onContextRestored\)/)
 })
 
+test('touch rain covers the large viewport without following toolbar-height changes', () => {
+  const css = read('src/app/styles/globals.css')
+  assert.match(css, /@media\s*\(pointer: coarse\)\s*\{\s*@supports\s*\(height: 100lvh\)\s*\{\s*\.portfolio-rain\s*\{[^}]*bottom: auto;[^}]*height: 100lvh;/)
+})
+
 test('none scene ignores stored scenes and changing finish preserves mixed preferences', () => {
   const start = engine.indexOf('        const next = { ...pick, ...p }')
   const end = engine.indexOf('\n    }\n    const scene', start)

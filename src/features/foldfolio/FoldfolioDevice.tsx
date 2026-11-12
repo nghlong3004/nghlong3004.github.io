@@ -32,6 +32,7 @@ import type { FoldfolioProps, Finish, Scene, ScreenMotion } from "./types"
 import type { GeometryState, LiveState, TintSection } from "./engine/types"
 import { useIsoLayoutEffect } from "./hooks/useIsoLayoutEffect"
 import { useDeviceRefs } from "./hooks/useDeviceRefs"
+import { useDeviceViewport } from "./hooks/useDeviceViewport"
 import { useSectionNavigation, useScreenNavigationRequest } from "./hooks/useSectionNavigation"
 import { useSceneImages } from "./hooks/useSceneImages"
 import { useScreenMotion } from "./hooks/useScreenMotion"
@@ -77,44 +78,7 @@ export default function FoldfolioDevice(props: FoldfolioProps) {
 
     // ---------- viewport + orientation
     const rootRef = useRef<HTMLDivElement>(null)
-    // Seen visits have no curtain to hide a later correction from placeholder geometry.
-    const [vp, setVp] = useState(() => ({
-        w: typeof window === "undefined" ? 1200 : window.innerWidth,
-        h: isCanvas || typeof window === "undefined" ? 820 : window.innerHeight,
-    }))
-    useIsoLayoutEffect(() => {
-        if (typeof window === "undefined") return
-        const measure = () => {
-            const w = rootRef.current
-                ? rootRef.current.offsetWidth || window.innerWidth
-                : window.innerWidth
-            const h = isCanvas ? 820 : window.innerHeight
-            startTransition(() =>
-                setVp((p) => {
-                    // ignore small height-only jumps (mobile address bar) to avoid layout jumps
-                    if (
-                        !isCanvas &&
-                        p.w === w &&
-                        Math.abs(p.h - h) < 110 &&
-                        w < 900
-                    )
-                        return p
-                    return p.w === w && p.h === h ? p : { w, h }
-                })
-            )
-        }
-        measure()
-        window.addEventListener("resize", measure)
-        const ro =
-            typeof ResizeObserver !== "undefined"
-                ? new ResizeObserver(measure)
-                : null
-        if (ro && rootRef.current) ro.observe(rootRef.current)
-        return () => {
-            window.removeEventListener("resize", measure)
-            if (ro) ro.disconnect()
-        }
-    }, [isCanvas])
+    const vp = useDeviceViewport(rootRef, isCanvas)
 
     const port =
         layout.orientation === "portrait" ||
