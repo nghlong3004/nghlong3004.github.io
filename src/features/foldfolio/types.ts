@@ -19,7 +19,8 @@ export interface FoldfolioProps {
     screenInteractivePortrait?: React.ReactNode
     screenOverlay?: React.ReactNode
     screenOverlayPortrait?: React.ReactNode
-    screenNavigation?: { key: string; target?: string }
+    screenNavigation?: { key: string; target?: string; instant?: boolean }
+    snapshotOnExit?: boolean
     cover?: React.ReactNode
     coverPortrait?: React.ReactNode
     call?: React.ReactNode
@@ -58,6 +59,7 @@ export interface FoldfolioProps {
         top: number
         bottom: number
         maxScale: number
+        portraitWidth?: number
     }
     motion: {
         openLength: number

@@ -9,11 +9,11 @@ export function ProjectsView({ data, expandedProject, onToggle, onNavigate }: Po
     <header className="pf-header pf-projects__header">
       <div className="pf-projects__heading">
         <div data-framer-component-type="RichTextContainer"><h1>{data.ui.archive}</h1></div>
-        <p className="pf-meta">{vi ? 'Giao diện · Kiểm thử AI · Trò chơi' : 'Interfaces · AI testing · Games'}</p>
+        <p className="pf-meta">{vi ? 'Trò chơi · Công cụ · Web' : 'Games · Tools · Web'}</p>
       </div>
       <p className="pf-projects__intro">{vi
-        ? 'Một số dự án về kiểm thử phần mềm, giáo dục, trò chơi và công cụ cộng đồng. Mở từng dự án để xem mô tả, phần đóng góp và liên kết.'
-        : 'A selection of projects in software testing, education, games and community tools. Open a project to read its overview, contribution and links.'}</p>
+        ? 'Từ game đặt bom đến trang luyện đề Olympic. Mở từng dự án để xem mình đã làm gì và muốn sửa gì tiếp.'
+        : 'A multiplayer game, an Olympiad practice site and two testing tools. Open a project to see what I built and what I’d change next.'}</p>
     </header>
 
     <section className="pf-projects__gallery" data-ff-section="projects" aria-label={data.ui.gallery}>
@@ -41,12 +41,13 @@ export function ProjectsView({ data, expandedProject, onToggle, onNavigate }: Po
         <figcaption>
           <div className="pf-projects__caption"><h3 className="pf-card-title">{project.title}</h3><span className="pf-meta">{project.year}</span></div>
           <p className="pf-meta pf-projects__category">{project.category}</p>
+          <p className="pf-projects__summary">{project.summary}</p>
         </figcaption>
       </figure>)}
     </section>
 
     <section className="pf-section pf-projects__close">
-      <div data-framer-component-type="RichTextContainer"><h2>{vi ? 'Cùng xây dựng điều tiếp theo.' : 'Let’s build what’s next.'}</h2></div>
+      <div data-framer-component-type="RichTextContainer"><h2>{vi ? 'Bạn muốn hỏi thêm gì không?' : 'Questions about a project?'}</h2></div>
       <button className="pf-action" type="button" onClick={() => onNavigate('contact')}>
         {data.ui.contact}<Icon />
       </button>

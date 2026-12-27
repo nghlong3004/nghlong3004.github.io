@@ -1,0 +1,10 @@
+.rain-game { display: grid; gap: 14px; max-width: 360px; }
+.quick-view dl > div { display: flex; gap: 16px; padding-block: 8px; }
+.quick-view dt { font-weight: 600; min-width: 70px; }
+.tool-action { padding: 12px 18px; background: #182c27; color: white; border-radius: 16px; }
+.storm-board { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; width: min(100%, 48svh); justify-self: center; }
+.storm-board button { aspect-ratio: 1; border-radius: 10px; display: grid; place-items: center; background: #dce6e2; color: #143a32; touch-action: manipulation; }
+.storm-board button[data-danger=true] { background: #fbd5bb; color: #8b340c; }
+.storm-board button[aria-pressed=true] { outline: 3px solid #192723; outline-offset: -3px; }
+.storm-board button[aria-pressed=true][data-danger=true] { background: #db5426; color: white; }
+.storm-board:focus { outline: 0; }

@@ -11,7 +11,7 @@ const tag = node => node.openingElement.name.name
 const children = node => node.children.filter(child => child.type === 'JSXElement')
 
 test('all five views expose deterministic image and heading markers to the existing scanner', () => {
-  const expected = { Home: [2, 8], Work: [0, 2], Projects: [1, 2], About: [1, 6], Contact: [0, 2] }
+  const expected = { Home: [2, 5], Work: [0, 2], Projects: [1, 2], About: [1, 1], Contact: [0, 2] }
   for (const view of views) {
     let images = 0, headings = 0
     traverse(trees[view], { JSXElement(path) {
@@ -42,20 +42,8 @@ test('image markers contain real images and animate only local media or project 
   } })
 })
 
-test('only actual Home and About metric values opt into count-up', () => {
-  for (const view of views) {
-    let count = 0
-    traverse(trees[view], { JSXElement(path) {
-      const node = path.node
-      const name = attribute(node, 'data-framer-name')?.value?.value
-      if (!name?.startsWith('Count')) return
-      assert.equal(tag(node), 'dt', view)
-      assert.equal(attribute(node, 'data-framer-component-type'), undefined, 'do not preclassify counters as text')
-      assert.match(sources[view], /data\.impact\.map\(/)
-      count++
-    } })
-    assert.equal(count, ['Home', 'About'].includes(view) ? 1 : 0, view)
-  }
+test('views do not animate numbers in the personal introduction', () => {
+  for (const source of Object.values(sources)) assert.doesNotMatch(source, /data-framer-name="Count/)
 })
 
 test('Home keeps the shared name role, intact compact words and accessible full name', () => {

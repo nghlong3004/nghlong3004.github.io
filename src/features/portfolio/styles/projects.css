@@ -15,6 +15,7 @@
 .portfolio-screen .pf-projects__caption h3 { margin: 0; letter-spacing: -.02em; }
 .pf-projects__caption > :first-child { min-width: 0; overflow-wrap: anywhere; }
 .pf-projects__caption > :last-child { flex-shrink: 0; }
+.pf-projects__summary { margin-top: 8px !important; }
 .pf-projects__category { margin-top: 8px !important; overflow-wrap: anywhere; }
 .pf-projects__close { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
 .portfolio-screen .pf-projects__close h2 { max-width: 14ch; margin-bottom: 0; }

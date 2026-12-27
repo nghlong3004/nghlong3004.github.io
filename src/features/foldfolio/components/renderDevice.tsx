@@ -49,7 +49,11 @@ export function renderDevice({
     const Ri = G.R - b
     const slabBg = `linear-gradient(145deg, ${F[2]} 0%, ${F[0]} 30%, ${F[1]} 55%, ${F[0]} 75%, ${F[3]} 100%)`
     const slabShadow =
-        "inset 0 1px 1px rgba(255,255,255,.82), inset 0 -1px 1px rgba(0,0,0,.3), inset 0 0 0 1px rgba(255,255,255,.25)"
+        "inset 0 1px 1px rgba(255,255,255,.82), inset 0 -2px 2px rgba(0,0,0,.5), inset 1px 0 1px rgba(255,255,255,.6), inset -1px 0 1px rgba(0,0,0,.42)"
+    const bezel = {
+        background: "linear-gradient(145deg, #292a2b, #08090a 18%, #050506 76%, #191a1b)",
+        boxShadow: "inset 0 1px 1px #000, inset 0 -1px 1px #ffffff40",
+    }
     // status bar colour: fixed, or "auto" (reads the screen under it and picks dark/light)
     const tint =
         status.tone === "dark"
@@ -345,6 +349,14 @@ export function renderDevice({
         left: hinge === "L" ? -bleed : v,
         right: hinge === "R" ? -bleed : v,
     })
+    // Extend the edge shading past the hinge so it never draws a seam down the display.
+    const glassEdge = (hinge: "L" | "R" | "T" | "B" | "none" = "none") => (
+        <div aria-hidden="true" style={{
+            ...abs, ...insets(0, hinge, 18), borderRadius: "inherit",
+            pointerEvents: "none", zIndex: 12,
+            boxShadow: "inset 0 0 0 1px #0007, inset 0 3px 6px #0005, inset 0 -1px 2px #0003",
+        }} />
+    )
     const hingeOfLeaf = land ? "R" : "B"
     const hingeOfRight = land ? "L" : "T"
     const cornerT = "border-radius .35s cubic-bezier(.2,.7,.2,1)"
@@ -374,7 +386,10 @@ export function renderDevice({
                     ...abs,
                     ...insets(G.f, hinge),
                     borderRadius: inner(corners, G.f),
-                    background: "#050505",
+                    ...bezel,
+                    // Align the highlight across both halves of the open bezel.
+                    backgroundSize: hinge === "none" ? "100% 100%" : land ? "200% 100%" : "100% 200%",
+                    backgroundPosition: hinge === "L" || hinge === "T" ? "100% 100%" : "0 0",
                     transition: refs ? cornerT : undefined,
                 }}
             />
@@ -394,6 +409,7 @@ export function renderDevice({
                 }}
             >
                 {children}
+                {glassEdge(hinge)}
             </div>
             {extra}
         </>
@@ -614,7 +630,7 @@ export function renderDevice({
                                 ...abs,
                                 inset: G.f,
                                 borderRadius: Ro - G.f,
-                                background: "#050505",
+                                ...bezel,
                             }}
                         />
                         <div
@@ -622,12 +638,13 @@ export function renderDevice({
                                 ...abs,
                                 inset: b,
                                 borderRadius: Ro - b,
-                                background: screenColor,
+                                background: coverNode ? "#08090a" : screenColor,
                                 overflow: "hidden",
                                 contain: "paint",
                             }}
                         >
                             {coverInner}
+                            {glassEdge()}
                         </div>
                         {sideButtons}
                         <div
@@ -669,6 +686,7 @@ export function renderDevice({
                     width: Ws,
                     height: Hs,
                     borderRadius: Ri,
+                    boxShadow: "0 0 0 1px #060708",
                     overflow: screenInteractiveNode ? "clip" : "hidden",
                     pointerEvents: "none",
                     opacity: foldMode ? 0 : 1,
@@ -691,6 +709,7 @@ export function renderDevice({
                         </div>
                     </div>
                 )}
+                {screenInteractiveNode && glassEdge()}
                 {screenInteractiveNode ? statusBar("all", true) : !foldMode && statusBar("all")}
                 {navNode && (
                     <div

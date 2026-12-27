@@ -6,11 +6,10 @@ export const projects: Record<Language, PortfolioProject[]> = {
       "id": "vinqa",
       "slug": "vinqa",
       "title": "VinQA",
-      "category": "Đánh Giá Chất Lượng AI",
+      "category": "Kiểm thử web",
       "year": "2026",
       "outcome": "Team Lead — Backend",
-      "summary": "Nền tảng ứng dụng AI để scan URL và tạo báo cáo kỹ thuật. Async Redis workers giúp giảm thời gian submit scan từ ~30s xuống ~200ms.",
-      "tagline": "Nền tảng kiểm thử chất lượng web tự động đa dịch vụ với 9 công cụ quét.",
+      "summary": "Nhập một đường dẫn để kiểm tra website và xem những lỗi cần sửa.",
       "image": {
         "src": "/project/vinqa/header.webp",
         "alt": "Logo VinQA — nền tảng kiểm thử giao diện và chất lượng phần mềm tự động"
@@ -34,51 +33,26 @@ export const projects: Record<Language, PortfolioProject[]> = {
       "details": [
         {
           "type": "paragraph",
-          "text": "Nền tảng kiểm thử chất lượng web tự động đa dịch vụ. Người dùng nhập URL, hệ thống trả về báo cáo QA tổng hợp với điểm số và gợi ý sửa lỗi AI."
-        },
-        {
-          "type": "paragraph",
-          "text": "Tính năng chính:"
-        },
-        {
-          "type": "list",
-          "items": [
-            "Kiến trúc đa dịch vụ: Spring Boot API + Python Worker + React SPA + PostgreSQL + Redis",
-            "9 công cụ scan: Accessibility, Performance, Security, SEO, Visual Regression, Content, Console, Functional/UX, Link Checker",
-            "Xử lý bất đồng bộ qua Redis Queue (LPUSH/BLPOP)",
-            "Mã hóa AES-GCM cho payload nhạy cảm + bảo vệ chống tấn công SSRF",
-            "SSE streaming tiến trình thời gian thực",
-            "Tích hợp LLM để giải thích lỗi và gợi ý sửa đổi",
-            "Giám sát hệ thống với Prometheus và Grafana"
-          ]
+          "text": "Một trang có thể tải nhanh nhưng vẫn khó dùng với trình đọc màn hình. VinQA gom kết quả từ chín công cụ vào một báo cáo, kèm gợi ý sửa lỗi."
         }
       ],
       "role": [
         {
           "type": "paragraph",
-          "text": "Backend / Full-stack / Kiến trúc hệ thống:"
-        },
-        {
-          "type": "list",
-          "items": [
-            "Thiết kế và triển khai lớp Spring Boot API: vòng đời quét lỗi, Redis queue producer, lưu trữ PostgreSQL, xác thực JWT/OAuth2, SSE progress streaming",
-            "Xây dựng kiến trúc hàng đợi Redis LPUSH/BLPOP, tách biệt API với Python worker",
-            "Triển khai mã hóa AES-GCM cho gói tin nhạy cảm và bảo vệ chống tấn công SSRF cho các URL đích",
-            "Tích hợp PostgreSQL, Flyway, Redis, Docker Compose, Nginx, Prometheus, Grafana",
-            "Phát triển dashboard React + TypeScript phục vụ gửi yêu cầu quét, theo dõi tiến trình trực tiếp, hiển thị báo cáo trực quan"
-          ]
+          "text": "Mình viết API nhận yêu cầu quét, nối hàng đợi Redis với tiến trình Python và làm màn hình theo dõi kết quả bằng React."
         }
-      ]
+      ],
+      "challenge": "Trước đây người dùng phải chờ khoảng 30 giây để gửi yêu cầu. Sau khi tách việc quét sang hàng đợi, bước gửi chỉ mất khoảng 200 ms. Kết quả được cập nhật dần khi từng công cụ chạy xong.",
+      "nextStep": "Cho phép so sánh hai lần quét để biết lỗi nào vừa xuất hiện."
     },
     {
       "id": "vsf-qc-copilot",
       "slug": "vsf-qc-copilot",
       "title": "VSF QC Copilot",
-      "category": "Nền Tảng Đánh Giá AI",
+      "category": "Kiểm thử chatbot",
       "year": "2026",
       "outcome": "Phát triển tại Vinsmart Future",
-      "summary": "Nền tảng evaluation cho phép đội ngũ QC cấu hình chatbot/API targets, chạy đánh giá với AI và export kết quả — sử dụng Spring Boot, Redis workers và Promptfoo.",
-      "tagline": "Nền tảng tự động hóa kiểm thử nội bộ đánh giá phản hồi chatbot theo tiêu chí có cấu trúc.",
+      "summary": "Đội kiểm thử có thể chạy cùng một bộ câu hỏi trên nhiều API và so sánh câu trả lời.",
       "image": {
         "src": "/project/VSF.webp",
         "alt": "VSF QC Copilot — Nền Tảng Đánh Giá AI"
@@ -101,59 +75,26 @@ export const projects: Record<Language, PortfolioProject[]> = {
       "details": [
         {
           "type": "paragraph",
-          "text": "Dự án này là nền tảng tự động hóa kiểm thử nội bộ dành cho đội ngũ QC, được thiết kế để kiểm thử và đánh giá tự động các phản hồi của chatbot thông qua API. Hệ thống sinh ra để giảm bớt quy trình thủ công sử dụng Excel và các công cụ đánh giá tổng hợp bằng AI (all-in-one LLM judge), chuyển hướng sang phương pháp đánh giá có cấu trúc (structured evaluation) dựa trên từng trường, thành phần, công cụ và tiêu chí đánh giá (rubric) cụ thể."
-        },
-        {
-          "type": "paragraph",
-          "text": "Kiến Trúc Hệ Thống (Microservices Monorepo):"
-        },
-        {
-          "type": "list",
-          "items": [
-            "Frontend SPA (apps/client): React, Vite, TypeScript — giao diện cho đội ngũ QC để quản lý dự án, cấu hình mục tiêu kiểm thử, tạo dữ liệu kiểm thử (test cases) bằng AI, và đánh giá kết quả chạy kiểm thử (run reports).",
-            "Backend API (apps/api): Java Spring Boot — cung cấp API lõi, quản lý logic nghiệp vụ, quản lý vòng đời đánh giá, phối hợp với các LLM, và đẩy các tác vụ kiểm thử (jobs) vào hàng đợi Redis Streams.",
-            "Evaluation Runner (apps/runner): Node.js — consumer nhận task từ Redis, gọi API chatbot, chuẩn hóa response, chạy assertions/evaluations bằng promptfoo và trả kết quả về Backend API.",
-            "Hạ tầng dữ liệu: PostgreSQL lưu trữ dữ liệu nghiệp vụ, Redis Streams làm hàng đợi cho runner."
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "Điểm nổi bật kỹ thuật:"
-        },
-        {
-          "type": "list",
-          "items": [
-            "Chạy kiểm thử tự động nhiều kịch bản, assertion đa tầng (regex, semantic similarity, LLM rubric judge)",
-            "Tài liệu thiết kế kiến trúc chuẩn C4 Model, LLD, ADRs và API specs chi tiết",
-            "Hỗ trợ khởi tạo toàn bộ hạ tầng cục bộ (local) với Docker Compose"
-          ]
+          "text": "Một câu trả lời đúng ý vẫn có thể sai định dạng. Thay vì chấm một điểm chung, nhóm kiểm thử có thể đặt tiêu chí riêng cho từng phần của câu trả lời."
         }
       ],
       "role": [
         {
           "type": "paragraph",
-          "text": "Backend Development & Tích hợp hệ thống tại Vinsmart Future:"
-        },
-        {
-          "type": "list",
-          "items": [
-            "Thiết kế và xây dựng Spring Boot Backend API quản lý dự án kiểm thử, cấu hình test suites, target APIs và vòng đời evaluation runs.",
-            "Xây dựng kiến trúc message queue với Redis Streams để phân phối tác vụ kiểm thử bất đồng bộ cho Node.js Runner.",
-            "Thiết kế cơ sở dữ liệu PostgreSQL và quản lý dữ liệu test cases, rubrics, metrics kết quả.",
-            "Soạn thảo tài liệu kỹ thuật hoàn chỉnh: C4 Model Architecture, LLD, ADRs và tài liệu bàn giao sản phẩm."
-          ]
+          "text": "Trong kỳ thực tập tại Vinsmart Future, mình viết API quản lý bộ đề, tiêu chí chấm và các lần chạy. Mình cũng thiết kế cơ sở dữ liệu và viết tài liệu bàn giao."
         }
-      ]
+      ],
+      "challenge": "Một lượt chấm có thể kéo dài. Mình dùng Redis Streams để chuyển việc chạy bài sang tiến trình Node.js, trong khi API tiếp tục nhận yêu cầu.",
+      "nextStep": "Thêm cách xem hai câu trả lời cạnh nhau và đánh dấu đúng phần làm thay đổi điểm."
     },
     {
       "id": "olympic-humg",
       "slug": "olympic-humg",
       "title": "Olympic HUMG",
-      "category": "Nền Tảng Giáo Dục",
+      "category": "Giáo dục",
       "year": "2025",
       "outcome": "Full-stack Developer",
-      "summary": "Nền tảng luyện thi Olympic, quản lý đội tuyển và xây dựng lộ trình học tập — tích hợp Google OAuth2, RBAC và chatbot sử dụng RAG.",
-      "tagline": "Nền tảng luyện tập trực tuyến và quản lý đội tuyển Olympic Tin học.",
+      "summary": "Sinh viên có thể luyện đề Olympic, theo dõi lộ trình học và tham gia đội tuyển.",
       "image": {
         "src": "/project/olympic-humg.webp",
         "alt": "Olympic HUMG — Nền Tảng Giáo Dục"
@@ -176,50 +117,33 @@ export const projects: Record<Language, PortfolioProject[]> = {
       "details": [
         {
           "type": "paragraph",
-          "text": "Nền tảng luyện tập cho sinh viên đại học chuẩn bị cho kỳ thi Olympic cấp Trường/Quốc gia, quản lý đội thi và lộ trình học tập."
-        },
-        {
-          "type": "paragraph",
-          "text": "Tính năng chính:"
-        },
-        {
-          "type": "list",
-          "items": [
-            "Hệ thống đề thi thử với chấm điểm tự động",
-            "Quản lý đội thi và thành viên",
-            "Lộ trình học tập cá nhân hóa",
-            "AI chatbot dựa trên RAG trả lời câu hỏi của sinh viên",
-            "Xác thực Google OAuth2 + JWT",
-            "Giám sát với Prometheus/Grafana + sao lưu PostgreSQL tự động"
-          ]
+          "text": "Khi ôn thi, làm đề chỉ là một phần. Olympic HUMG đặt đề luyện tập, lộ trình học và danh sách đội tuyển ở cùng một chỗ."
         }
       ],
       "role": [
         {
           "type": "paragraph",
-          "text": "Lập trình viên Full-stack:"
+          "text": "Mình thiết kế cơ sở dữ liệu, viết API, tích hợp đăng nhập Google và làm chatbot tra cứu tài liệu."
         },
         {
           "type": "list",
           "items": [
-            "Tạo tài liệu kỹ thuật: C4 model, kiến trúc hệ thống, tài liệu REST API, sơ đồ ERD",
-            "Thiết kế và triển khai Spring Boot REST APIs, PostgreSQL schema, và database migrations với Flyway",
-            "Xây dựng lớp xác thực với Google OAuth2, JWT access/refresh tokens, và phân quyền dựa trên vai trò (RBAC)",
-            "Tích hợp AI chatbot dựa trên RAG sử dụng LLM",
-            "Triển khai Docker + Nginx reverse proxy, Prometheus/Grafana, và thiết lập lịch sao lưu tự động"
+            "Đăng nhập bằng Google OAuth2, quản lý phiên bằng JWT.",
+            "Cập nhật cấu trúc PostgreSQL bằng Flyway."
           ]
         }
-      ]
+      ],
+      "challenge": "Người luyện đề và người quản lý đội tuyển dùng chung hệ thống nhưng cần quyền khác nhau. Mình kiểm tra quyền theo vai trò ở phía máy chủ.",
+      "nextStep": "Gợi ý bài luyện tiếp theo dựa trên những dạng bài người học hay làm sai."
     },
     {
       "id": "boom-online",
       "slug": "boom-online",
       "title": "Boom Online",
-      "category": "Game Multiplayer Real-time",
+      "category": "Trò chơi",
       "year": "2025",
       "outcome": "Java Developer",
-      "summary": "Game đặt bom multiplayer thời gian thực với Spring Boot WebSocket server, bot tìm đường bằng thuật toán A* và các design patterns Strategy/Observer/Factory.",
-      "tagline": "Game Bomberman nhiều người chơi thời gian thực tích hợp bot AI A*.",
+      "summary": "Chơi đặt bom cùng bạn bè qua mạng hoặc thử sức với bot.",
       "image": {
         "src": "/project/boom-online.webp",
         "alt": "Boom Online — Game Multiplayer Real-time"
@@ -238,39 +162,17 @@ export const projects: Record<Language, PortfolioProject[]> = {
       "details": [
         {
           "type": "paragraph",
-          "text": "Game Bomberman nhiều người chơi trong thời gian thực tích hợp bot AI."
-        },
-        {
-          "type": "paragraph",
-          "text": "Tính năng chính:"
-        },
-        {
-          "type": "list",
-          "items": [
-            "Đồng bộ hóa multiplayer thời gian thực qua WebSocket",
-            "Bot AI sử dụng giải thuật tìm đường A* và xử lý va chạm",
-            "Áp dụng các mẫu thiết kế: Strategy (độ khó bot), Observer (sự kiện game), Factory (tạo thực thể)",
-            "Xác thực Google OAuth2 + JWT",
-            "Quản lý database migrations với Flyway"
-          ]
+          "text": "Điều gì xảy ra khi người chơi ở hai máy cùng chạy vào một ô? Đó là một trong những bài toán của trò chơi nhiều người theo thời gian thực."
         }
       ],
       "role": [
         {
           "type": "paragraph",
-          "text": "Lập trình viên Full-stack:"
-        },
-        {
-          "type": "list",
-          "items": [
-            "Xây dựng Spring Boot backend với WebSocket cho đồng bộ multiplayer thời gian thực",
-            "Triển khai giải thuật tìm đường A* cho chuyển động bot AI và thuật toán phát hiện va chạm",
-            "Áp dụng các mẫu thiết kế Strategy, Observer, và Factory",
-            "Tích hợp xác thực Google OAuth2 + JWT",
-            "Quản lý database migrations với Flyway"
-          ]
+          "text": "Mình viết máy chủ đồng bộ các lượt di chuyển qua WebSocket, xử lý va chạm và lập trình bot."
         }
-      ]
+      ],
+      "challenge": "Bot cần tìm đường quanh chướng ngại vật. Mình dùng thuật toán A* để tìm đường đi trên lưới và kiểm tra va chạm khi di chuyển.",
+      "nextStep": "Thêm chế độ xem lại ván đấu để tìm những lúc bot chọn đường chưa hợp lý."
     }
   ],
   "en": [
@@ -278,11 +180,10 @@ export const projects: Record<Language, PortfolioProject[]> = {
       "id": "vinqa",
       "slug": "vinqa",
       "title": "VinQA",
-      "category": "AI Quality Assessment",
+      "category": "Web testing",
       "year": "2026",
       "outcome": "Team Lead — Backend",
-      "summary": "AI-assisted platform that scans URLs and generates actionable technical reports. Async Redis workers cut scan submission from ~30s to ~200ms.",
-      "tagline": "Multi-service automated web quality testing platform with 9 scanning tools.",
+      "summary": "Enter a URL to check a website and see what needs fixing.",
       "image": {
         "src": "/project/vinqa/header.webp",
         "alt": "VinQA logo — automated UI testing and software quality assurance platform"
@@ -306,51 +207,26 @@ export const projects: Record<Language, PortfolioProject[]> = {
       "details": [
         {
           "type": "paragraph",
-          "text": "Multi-service automated web quality testing platform. Users input a URL and receive a consolidated QA report with AI-driven scores and suggestions."
-        },
-        {
-          "type": "paragraph",
-          "text": "Key Features:"
-        },
-        {
-          "type": "list",
-          "items": [
-            "Multi-service architecture: Spring Boot API + Python Worker + React SPA + PostgreSQL + Redis",
-            "9 scanners: Accessibility, Performance, Security, SEO, Visual Regression, Content, Console, Functional/UX, Link Checker",
-            "Asynchronous processing via Redis Queue (LPUSH/BLPOP)",
-            "AES-GCM encryption for sensitive payloads + SSRF protection",
-            "Real-time progress streaming via SSE",
-            "LLM integration for issue explanations and remediation suggestions",
-            "Monitoring with Prometheus/Grafana"
-          ]
+          "text": "A fast website can still be difficult to use with a screen reader. VinQA brings nine checks into one report and suggests fixes."
         }
       ],
       "role": [
         {
           "type": "paragraph",
-          "text": "Backend / Full-stack / System Architecture:"
-        },
-        {
-          "type": "list",
-          "items": [
-            "Designed and implemented the Spring Boot API layer: scan job lifecycle, Redis queue producer, PostgreSQL persistence, JWT/OAuth2 authentication, SSE progress streaming",
-            "Built queue-based architecture with Redis LPUSH/BLPOP, separating the API from Python workers",
-            "Implemented AES-GCM encryption for sensitive queue payloads and SSRF protection for target URLs",
-            "Integrated PostgreSQL, Flyway, Redis, Docker Compose, Nginx, Prometheus, Grafana",
-            "Developed React + TypeScript dashboard with scan submission, real-time progress, and report visualization"
-          ]
+          "text": "I built the submission API, connected a Redis queue to Python workers and made the React dashboard that shows progress."
         }
-      ]
+      ],
+      "challenge": "Sending a scan request used to take about 30 seconds. Moving the scan to a queue cut submission time to about 200 ms. Results arrive as each check finishes.",
+      "nextStep": "Compare consecutive scans so new issues stand out."
     },
     {
       "id": "vsf-qc-copilot",
       "slug": "vsf-qc-copilot",
       "title": "VSF QC Copilot",
-      "category": "AI Evaluation Platform",
+      "category": "Chatbot testing",
       "year": "2026",
       "outcome": "Built at Vinsmart Future",
-      "summary": "An evaluation platform where QC teams configure chatbot/API targets, run AI-assisted evaluations and export results — Spring Boot, Redis workers, Promptfoo.",
-      "tagline": "Internal automated testing and structured evaluation platform for chatbot APIs.",
+      "summary": "Run the same questions against several chatbot APIs and compare their answers.",
       "image": {
         "src": "/project/VSF.webp",
         "alt": "VSF QC Copilot — AI Evaluation Platform"
@@ -373,59 +249,26 @@ export const projects: Record<Language, PortfolioProject[]> = {
       "details": [
         {
           "type": "paragraph",
-          "text": "Internal test automation platform designed for QC teams to automatically test and evaluate chatbot responses through APIs. The platform eliminates manual Excel workflows and blunt all-in-one LLM judges, shifting toward structured evaluation across specific fields, components, tools, and evaluation rubrics."
-        },
-        {
-          "type": "paragraph",
-          "text": "System Architecture (Microservices Monorepo):"
-        },
-        {
-          "type": "list",
-          "items": [
-            "Frontend SPA (apps/client): React, Vite, TypeScript — QC dashboard to manage test projects, configure target APIs, generate AI test cases, and inspect evaluation reports.",
-            "Backend API (apps/api): Java Spring Boot — core API services, business logic, evaluation lifecycle orchestration, LLM integration, and Redis Streams job producer.",
-            "Evaluation Runner (apps/runner): Node.js — worker consumer that pulls jobs from Redis, queries chatbot APIs, normalizes responses, executes promptfoo assertions, and reports results back to Backend API.",
-            "Data Infrastructure: PostgreSQL for persistent state, Redis Streams for distributed evaluation task queue."
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "Key Engineering Highlights:"
-        },
-        {
-          "type": "list",
-          "items": [
-            "Automated multi-scenario testing with tiered assertions (regex, semantic similarity, LLM rubric judges)",
-            "Comprehensive architectural documentation: C4 Model, LLD, Architecture Decision Records (ADRs)",
-            "One-command local development environment with Docker Compose"
-          ]
+          "text": "An answer can be accurate and still come back in the wrong format. Testers can score individual fields against separate criteria."
         }
       ],
       "role": [
         {
           "type": "paragraph",
-          "text": "Backend Development & System Integration at Vinsmart Future:"
-        },
-        {
-          "type": "list",
-          "items": [
-            "Designed and built Spring Boot Backend API managing test projects, evaluation suites, target APIs, and run lifecycles.",
-            "Engineered distributed asynchronous queue pipeline using Redis Streams to dispatch eval jobs to the Node.js Runner.",
-            "Architected PostgreSQL database schema for test cases, rubrics, and detailed execution metrics.",
-            "Authored technical documentation: C4 Model Architecture, LLD, ADRs, and complete handover specs."
-          ]
+          "text": "During my internship at Vinsmart Future, I built APIs for test suites, scoring rules and runs. I also designed the database and wrote the handover docs."
         }
-      ]
+      ],
+      "challenge": "Grading can take a while. I used Redis Streams to pass jobs to a Node.js runner so the API could keep accepting requests.",
+      "nextStep": "Show two answers side by side and highlight exactly what changed the score."
     },
     {
       "id": "olympic-humg",
       "slug": "olympic-humg",
       "title": "Olympic HUMG",
-      "category": "Education Platform",
+      "category": "Education",
       "year": "2025",
       "outcome": "Full-stack Developer",
-      "summary": "Practice platform for Olympiad mock exams, team management and study roadmaps — with Google OAuth2, RBAC and a RAG-based chatbot.",
-      "tagline": "Online training and management platform for University Informatics Olympiad teams.",
+      "summary": "Practice Olympiad problems, plan study sessions and join a team.",
       "image": {
         "src": "/project/olympic-humg.webp",
         "alt": "Olympic HUMG — Education Platform"
@@ -448,50 +291,33 @@ export const projects: Record<Language, PortfolioProject[]> = {
       "details": [
         {
           "type": "paragraph",
-          "text": "Training platform for college students preparing for School/National Olympiads, managing teams, and learning pathways."
-        },
-        {
-          "type": "paragraph",
-          "text": "Key Features:"
-        },
-        {
-          "type": "list",
-          "items": [
-            "Mock exam system with auto-grading",
-            "Team and member management",
-            "Personalized learning pathways",
-            "RAG-based AI chatbot to answer student queries",
-            "Google OAuth2 + JWT authentication",
-            "Prometheus/Grafana monitoring + automatic PostgreSQL backups"
-          ]
+          "text": "Preparing for an Olympiad involves more than solving problems. Olympic HUMG brings practice exams, study plans and team rosters together."
         }
       ],
       "role": [
         {
           "type": "paragraph",
-          "text": "Full-stack Developer:"
+          "text": "I designed the database, wrote the API, added Google sign-in and built a chatbot that looks up study materials."
         },
         {
           "type": "list",
           "items": [
-            "Created technical documentation: C4 model, system architecture, REST API specs, and ERD",
-            "Designed and implemented Spring Boot REST APIs, PostgreSQL schema, and Flyway migrations",
-            "Built authentication using Google OAuth2, JWT access/refresh tokens, and Role-Based Access Control (RBAC)",
-            "Integrated RAG-based AI chatbot with LLMs",
-            "Deployed using Docker + Nginx reverse proxy, Prometheus/Grafana, and automated backup schedules"
+            "Google OAuth2 sign-in and JWT sessions.",
+            "PostgreSQL schema changes with Flyway."
           ]
         }
-      ]
+      ],
+      "challenge": "Students and team managers use the same system but need different permissions. I enforced those roles on the server.",
+      "nextStep": "Suggest a practice problem based on the topics a student keeps missing."
     },
     {
       "id": "boom-online",
       "slug": "boom-online",
       "title": "Boom Online",
-      "category": "Real-time Multiplayer Game",
+      "category": "Game",
       "year": "2025",
       "outcome": "Java Developer",
-      "summary": "Real-time multiplayer Bomberman-style game with a Spring Boot WebSocket server, A* pathfinding bots, and Strategy/Observer/Factory design patterns.",
-      "tagline": "Real-time multiplayer Bomberman game with intelligent A* pathfinding bots.",
+      "summary": "Play a real-time bomb game with friends or take on a bot.",
       "image": {
         "src": "/project/boom-online.webp",
         "alt": "Boom Online — Real-time Multiplayer Game"
@@ -510,39 +336,17 @@ export const projects: Record<Language, PortfolioProject[]> = {
       "details": [
         {
           "type": "paragraph",
-          "text": "Real-time multiplayer Bomberman game integrated with AI bots."
-        },
-        {
-          "type": "paragraph",
-          "text": "Key Features:"
-        },
-        {
-          "type": "list",
-          "items": [
-            "Real-time multiplayer synchronization via WebSockets",
-            "AI bot with A* pathfinding and collision detection",
-            "Design patterns: Strategy (bot difficulty), Observer (game events), Factory (entity creation)",
-            "Google OAuth2 + JWT authentication",
-            "Database migrations with Flyway"
-          ]
+          "text": "What happens when two players on different computers run into the same square? A multiplayer game has to keep both screens in sync."
         }
       ],
       "role": [
         {
           "type": "paragraph",
-          "text": "Full-stack Developer:"
-        },
-        {
-          "type": "list",
-          "items": [
-            "Built Spring Boot backend with WebSockets for real-time multiplayer synchronization",
-            "Implemented A* pathfinding for AI bot movement and custom collision detection",
-            "Applied Strategy, Observer, Factory design patterns",
-            "Integrated Google OAuth2 + JWT authentication",
-            "Managed database migrations using Flyway"
-          ]
+          "text": "I built the WebSocket server, handled collisions and programmed the bots."
         }
-      ]
+      ],
+      "challenge": "The bots need a route around obstacles. I used A* to find paths across the grid and checked for collisions as they moved.",
+      "nextStep": "Add match replays so I can spot the moments a bot takes a bad turn."
     }
   ]
 }

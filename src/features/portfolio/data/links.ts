@@ -19,7 +19,7 @@ export const links: PortfolioLink[] = [
   {
     "label": "Instagram",
     "icon": "instagram",
-    "url": "https://www.instagram.com/nghlong3004"
+    "url": "https://www.instagram.com/nghlong.3004"
   },
   {
     "label": "Facebook",

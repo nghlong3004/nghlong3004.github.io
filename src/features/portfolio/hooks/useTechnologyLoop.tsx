@@ -3,9 +3,11 @@ import { createTechnologyLoopController } from './technologyLoopController'
 import type { LoopFrame, TechnologyLoopController } from './technologyLoopController'
 
 export type TechnologyLoopRegistry = Map<string, { controller: TechnologyLoopController; users: number }>
+export const TechnologyMotionContext = createContext(true)
 export const TechnologyLoopContext = createContext<TechnologyLoopRegistry | null>(null)
 
 export function useTechnologyLoop(syncKey: string, paint: (frame: LoopFrame) => void) {
+  const motion = useContext(TechnologyMotionContext)
   const registry = useContext(TechnologyLoopContext)
   const root = useRef<HTMLDivElement>(null)
   const controller = useRef<TechnologyLoopController | null>(null)
@@ -14,7 +16,7 @@ export function useTechnologyLoop(syncKey: string, paint: (frame: LoopFrame) => 
 
   useEffect(() => {
     const element = root.current
-    if (!element) return
+    if (!element || !motion) return
     // Standalone/SSR consumers compile without App wiring; shared copies require the provider.
     let entry = registry?.get(syncKey)
     if (!entry) {
@@ -77,8 +79,8 @@ export function useTechnologyLoop(syncKey: string, paint: (frame: LoopFrame) => 
         registry?.delete(syncKey)
       }
     }
-  }, [registry, syncKey])
+  }, [registry, syncKey, motion])
 
   const refresh = useCallback(() => controller.current?.refresh(), [])
-  return { root, refresh }
+  return { root, refresh, motion }
 }

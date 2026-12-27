@@ -57,19 +57,19 @@ test('both current-job records disclose only the approved employer fact', () => 
   }
 })
 
-test('shared narrative has no employment metrics, project implementations or technical arrays', () => {
+test('personal story keeps the supplied memories separate from employer metrics', () => {
   for (const language of languages) {
     const story = stories[language]
-    assert.ok(isDeepStrictEqual(Object.keys(story).sort(), ['intro', 'principles']))
-    assert.ok(story.principles.length > 0)
-    for (const principle of story.principles) {
-      assert.ok(isDeepStrictEqual(Object.keys(principle).sort(), ['body', 'title']))
-      assert.ok(typeof principle.title === 'string' && typeof principle.body === 'string')
+    assert.ok(isDeepStrictEqual(Object.keys(story).sort(), ['intro', 'notes']))
+    assert.ok(story.notes.length > 0)
+    for (const note of story.notes) {
+      assert.ok(isDeepStrictEqual(Object.keys(note).sort(), ['body', 'title']))
+      assert.ok(typeof note.title === 'string' && typeof note.body === 'string')
     }
     const narrative = JSON.stringify({ bio: profiles[language].bio, story })
-    assert.ok(!/[\d$€£%]|https?:|\b(?:ms|API|CI\/CD)\b/i.test(narrative), `${language}: narrative must stay nontechnical and nonquantified`)
-    assert.ok(story.intro.includes('Boom Online') && story.intro.includes('Olympic HUMG'))
-    assert.equal(labels[language].projectNotification, language === 'vi' ? 'Khám phá dự án' : 'Explore the project')
+    assert.ok(!/[$€£%]|https?:|\b(?:ms|API|CI\/CD)\b/i.test(narrative), `${language}: personal details must not introduce metrics or links`)
+    assert.ok(story.intro.startsWith(language === 'vi' ? 'Mình là Long' : 'I’m Long'))
+    assert.ok(story.notes[0].body.includes('3') && story.notes[0].body.includes('6'))
   }
 })
 

@@ -3,7 +3,7 @@ import { formatVietnamTime, getCompletedAgeInVietnam } from '../lib/vietnamTime'
 
 function readClock() {
   const date = new Date()
-  return { time: formatVietnamTime(date), age: getCompletedAgeInVietnam(date) }
+  return { date, time: formatVietnamTime(date), age: getCompletedAgeInVietnam(date) }
 }
 
 export function useVietnamClock() {
@@ -11,7 +11,7 @@ export function useVietnamClock() {
   useEffect(() => {
     const update = () => {
       const next = readClock()
-      setClock(current => current.time === next.time && current.age === next.age ? current : next)
+      setClock(current => current.time === next.time && current.age === next.age && next.date.getTime() - current.date.getTime() < 60000 ? current : next)
     }
     const interval = window.setInterval(update, 1000)
     document.addEventListener('visibilitychange', update)

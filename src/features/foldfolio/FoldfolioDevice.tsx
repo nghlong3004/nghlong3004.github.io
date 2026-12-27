@@ -158,7 +158,7 @@ export default function FoldfolioDevice(props: FoldfolioProps) {
                 ? Math.max(layout.bottom, switcher.bottom + 64)
                 : layout.bottom)
     )
-    const availW = vp.w * (port ? 0.94 : 0.9)
+    const availW = vp.w * (port ? layout.portraitWidth ?? 0.94 : 0.9)
     const s = Math.min(availW / G.W, availH / G.H, layout.maxScale)
     // the hinge sits on whole screen pixels (no blurred seam between the two halves)
     const cy = Math.round(layout.top + availH / 2)
@@ -445,7 +445,7 @@ export default function FoldfolioDevice(props: FoldfolioProps) {
         kick.current()
     })
 
-    usePageTransitions({ R, introCfg, geo, isCanvas, introLive, kick, G, fadeIn })
+    usePageTransitions({ R, introCfg, geo, isCanvas, introLive, kick, G, fadeIn, snapshotOnExit: props.snapshotOnExit })
     useIsoLayoutEffect(() => {
         const interactive = R.cInteractive.current
         return () => {

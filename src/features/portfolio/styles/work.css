@@ -1,5 +1,4 @@
 .portfolio-screen .pf-work .pf-header { gap: 24px; }
-.pf-work__intro { max-width: 62ch; }
 .portfolio-screen .pf-work .work-history { margin-top: 40px; background: var(--pf-dark); color: var(--pf-on-dark); margin-inline: calc(-1 * var(--pf-padding)); padding: 40px var(--pf-padding); }
 .portfolio-screen .pf-work .work-record { display: grid; gap: var(--pf-grid-gap); min-width: 0; }
 .portfolio-screen .pf-work .work-record + .work-record { margin-top: var(--pf-section-gap); }

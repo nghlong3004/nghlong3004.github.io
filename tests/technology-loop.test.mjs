@@ -133,16 +133,16 @@ test('bilingual wrapper and view wiring use real unique project technologies, no
           visit(node.props.children)
         }
         visit(tree)
+        if (key === 'home') {
+          assert.equal(loops.length, 0)
+          continue
+        }
         assert.equal(loops.length, 1)
         assert.equal(loops[0].syncKey, `${key}-technologies`)
         assert.deepEqual(loops[0].technologies, [...new Set(portfolio[language].projects.flatMap(p => p.techStack))])
         assert.equal(loops[0].language, language)
         const viewHtml = renderToStaticMarkup(createElement(TechnologyLoopProvider, null, tree))
         assert.equal((viewHtml.match(/data-technology-loop=/g) ?? []).length, 1)
-        if (key === 'home') {
-          assert.ok(viewHtml.indexOf('data-ff-section="employment"') < viewHtml.indexOf('data-ff-section="tools"'))
-          assert.ok(viewHtml.indexOf('data-ff-section="tools"') < viewHtml.indexOf('data-ff-section="capabilities"'))
-        }
       }
     }
     assert.equal(renderToStaticMarkup(createElement(TechnologyLoop, { technologies: [], syncKey: 'empty', language: 'en' })), '')

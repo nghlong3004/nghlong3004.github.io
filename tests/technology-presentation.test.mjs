@@ -1,11 +1,10 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { readFileSync } from 'node:fs'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createServer } from 'vite'
 
-test('Home and About use accepted bilingual headings and only loop inputs lose the three labels', async () => {
+test('About uses bilingual technology headings and only loop inputs lose the three labels', async () => {
   const server = await createServer({
     configFile: false,
     optimizeDeps: { noDiscovery: true },
@@ -20,17 +19,15 @@ test('Home and About use accepted bilingual headings and only loop inputs lose t
 
     for (const language of ['vi', 'en']) {
       const data = portfolio[language]
-      for (const [view, expectedHeading] of [[HomeView,
-        language === 'vi' ? 'Công nghệ sử dụng' : 'Project technologies'],
-      [AboutView,
-        language === 'vi' ? 'Công nghệ sử dụng' : 'Tools I work with']]) {
+      assert.ok(!renderToStaticMarkup(createElement(HomeView, { data })).includes('data-technology-loop'))
+      for (const [view, expectedHeading] of [[AboutView, language === 'vi' ? 'Công nghệ sử dụng' : 'Tools I work with']]) {
         const html = renderToStaticMarkup(createElement(view, {
           data,
           onNavigate() {},
           onToggle() {},
           expandedProject: null,
         }))
-        assert.ok(html.includes(`>${expectedHeading}</h2>`) || html.includes(`>${expectedHeading}</h3>`), `${language} heading: ${expectedHeading}`)
+        assert.ok(html.includes(`aria-label="${expectedHeading}"`), `${language} heading: ${expectedHeading}`)
         const loopNames = [...html.matchAll(/technology-loop__name">([^<]+)</g)].map((match) => match[1])
         for (const name of removed) assert.ok(!loopNames.includes(name), `${language} loop includes ${name}`)
       }
@@ -46,11 +43,4 @@ test('Home and About use accepted bilingual headings and only loop inputs lose t
   } finally {
     await server.close()
   }
-})
-
-test('technology headings retain the single-line treatment', () => {
-  const home = readFileSync(new URL('../src/features/portfolio/styles/home.css', import.meta.url), 'utf8')
-  const about = readFileSync(new URL('../src/features/portfolio/styles/about.css', import.meta.url), 'utf8')
-  assert.match(home, /\.home-tools__heading\s*\{[^}]*\bwhite-space\s*:\s*nowrap\s*(?:;|\})/)
-  assert.match(about, /\.about-view__tools-heading\s*\{[^}]*\bwhite-space\s*:\s*nowrap\s*(?:;|\})/)
 })

@@ -6,11 +6,10 @@ import '../../styles/contact.css'
 
 export function contactDraftMailto(email: string, draft: PortfolioContactDraft, vietnamese: boolean) {
   const name = draft.name.trim().replace(/[\r\n]+/g, ' ')
-  const subject = `${vietnamese ? 'Trao đổi dự án' : 'Project brief'} — ${name}`
+  const subject = `${vietnamese ? 'Lời nhắn từ portfolio' : 'Portfolio message'} — ${name}`
   const body = [
     `${vietnamese ? 'Họ tên' : 'Name'}: ${draft.name.trim()}`,
     `Email: ${draft.email.trim()}`,
-    `${vietnamese ? 'Địa điểm' : 'Location'}: ${draft.location.trim()}`,
     '', draft.message.trim(),
   ].join('\r\n')
   return `mailto:${encodeURIComponent(email).replace(/%40/g, '@')}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
@@ -44,16 +43,16 @@ export function ContactView({ data, contactDraft, onContactDraftChange, contactV
     onBlur: () => touch(field),
   })
   const copy = vi ? {
-    write: 'Viết email', brief: 'Chia sẻ ý tưởng', name: 'Họ tên', email: 'Email của bạn',
-    location: 'Địa điểm (không bắt buộc)', message: 'Về dự án',
-    placeholder: 'Bạn muốn xây dựng gì, khi nào và cho ai?',
-    explanation: 'Biểu mẫu mở ứng dụng email của bạn với bản nháp đã điền. Bạn cần kiểm tra và gửi từ đó; trang này không gửi hay lưu thông tin lên máy chủ.',
-    submit: 'Mở bản nháp email',
+    write: 'Viết email', brief: 'Viết cho mình', name: 'Tên của bạn', email: 'Email',
+    message: 'Lời nhắn',
+    placeholder: 'Bạn muốn nhắn gì cho mình?',
+    explanation: 'Biểu mẫu mở ứng dụng email của bạn với bản nháp đã điền. Bạn xem lại rồi gửi từ đó. Trang này không gửi hay lưu thông tin lên máy chủ.',
+    submit: 'Soạn email',
   } : {
-    write: 'Write', brief: 'Brief me', name: 'Your name', email: 'Your email',
-    location: 'Location (optional)', message: 'About the project',
-    placeholder: 'What are we making, when and for whom?',
-    explanation: 'This form opens your mail app with a filled-in draft. Review and send it there; this page does not send or store your details on a server.',
+    write: 'Email me', brief: 'Write to me', name: 'Your name', email: 'Your email',
+    message: 'Message',
+    placeholder: 'What’s on your mind?',
+    explanation: 'This form opens your mail app with a filled-in draft. Review and send it there. This page does not send or store your details on a server.',
     submit: 'Open email draft',
   }
   const words = data.ui.contactHeading.split(' ')
@@ -97,8 +96,6 @@ export function ContactView({ data, contactDraft, onContactDraftChange, contactV
         <label htmlFor={`${id}-email`}>{copy.email}</label>
         <input id={`${id}-email`} name="email" type="email" autoComplete="email" required {...accessibility('email')} value={contactDraft.email} onChange={event => onContactDraftChange('email', event.currentTarget.value)} />
         {errors.email && <p className="contact-view__error" id={`${id}-email-error`}>{errors.email}</p>}
-        <label htmlFor={`${id}-location`}>{copy.location}</label>
-        <input id={`${id}-location`} name="location" autoComplete="address-level2" value={contactDraft.location} onChange={event => onContactDraftChange('location', event.currentTarget.value)} />
         <label htmlFor={`${id}-message`}>{copy.message}</label>
         <textarea id={`${id}-message`} name="message" required rows={4} placeholder={copy.placeholder} {...accessibility('message')} value={contactDraft.message} onChange={event => onContactDraftChange('message', event.currentTarget.value)} />
         {errors.message && <p className="contact-view__error" id={`${id}-message-error`}>{errors.message}</p>}

@@ -215,10 +215,10 @@ test('Work actual markers scan light intro, shared dark current and past, then l
 
 test('five actual views mark surface boundaries, not arbitrary cards or controls', () => {
   const expected = {
-    Home: ['pf-page home-page', 'home-hero', '', 'pf-section home-work', 'pf-section home-honors', 'home-impact', 'home-footer'],
+    Home: ['pf-page home-page', 'home-hero', '', 'pf-section home-work', 'home-footer'],
     Work: ['pf-page pf-work', 'work-footer'],
     Projects: ['pf-page pf-projects'],
-    About: ['article:page', 'header:intro', 'div:dark-copy', 'div:portrait-media', 'section:about-impact', 'div:body', 'section:about-contact'],
+    About: ['article:page', 'header:intro', 'div:dark-copy', 'div:portrait-media'],
     Contact: ['contact-view', 'pf-page pf-page--dark contact-view__hero', 'pf-page contact-view__brief'],
   }
   for (const [view, classes] of Object.entries(expected)) {

@@ -44,6 +44,15 @@ function ProjectSheet({ data, project, onClose }: {
   const rootRef = useRef<HTMLDivElement>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
+  const strip = useRef<HTMLDivElement>(null)
+  const vi = data.ui.language === 'Ngôn ngữ'
+  const move = (direction: number) => {
+    const gallery = strip.current
+    if (!gallery) return
+    const page = Math.round(gallery.scrollLeft / gallery.clientWidth)
+    const next = (page + direction + project.images.length) % project.images.length
+    gallery.scrollTo({ left: next * gallery.clientWidth })
+  }
   const prefix = useId()
   const close = useEffectEvent(onClose)
   const titleId = `${prefix}-title`
@@ -59,6 +68,18 @@ function ProjectSheet({ data, project, onClose }: {
     const slot = root.closest<HTMLElement>('[data-ff-screen-overlay]')
     const device = slot?.parentElement?.parentElement
     const trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const tile = trigger?.closest('[data-ff-section^="project-"]')
+    const source = tile?.querySelector('img') ?? trigger
+    if (tile && slot && source) {
+      const box = source.getBoundingClientRect()
+      const bounds = slot.getBoundingClientRect()
+      const scale = bounds.width / slot.clientWidth
+      if (scale > 0 && box.bottom > bounds.top && box.top < bounds.bottom) {
+        const x = (box.left + box.width / 2 - bounds.left) / scale
+        const y = (box.top + box.height / 2 - bounds.bottom) / scale
+        dialog.style.transformOrigin = `${x}px calc(100% + ${y}px)`
+      }
+    }
     let frame = 0
     let attempts = 0
     let activated = false
@@ -119,11 +140,17 @@ function ProjectSheet({ data, project, onClose }: {
         if (!canScroll(event.target, event.deltaY) || event.deltaX && !event.deltaY) event.preventDefault()
         event.stopPropagation()
       }
-      let lastY = 0
-      const touchstart = (event: TouchEvent) => { lastY = event.touches[0]?.clientY ?? 0 }
+      let lastX = 0, lastY = 0
+      const touchstart = (event: TouchEvent) => {
+        lastX = event.touches[0]?.clientX ?? 0
+        lastY = event.touches[0]?.clientY ?? 0
+      }
       const touchmove = (event: TouchEvent) => {
         const nextY = event.touches[0]?.clientY ?? lastY
-        if (!canScroll(event.target, lastY - nextY)) event.preventDefault()
+        const nextX = event.touches[0]?.clientX ?? lastX
+        const horizontal = strip.current?.contains(event.target as Node) && Math.abs(nextX - lastX) > Math.abs(nextY - lastY)
+        lastX = nextX
+        if (!horizontal && !canScroll(event.target, lastY - nextY)) event.preventDefault()
         lastY = nextY
         event.stopPropagation()
       }
@@ -177,11 +204,12 @@ function ProjectSheet({ data, project, onClose }: {
     <div className="project-overlay__backdrop" onClick={onClose} aria-hidden="true" />
     <motion.div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} aria-describedby={summaryId}
       tabIndex={-1} className="project-overlay__sheet" data-expanded={expanded}
-      initial={{ y: '100%' }} animate={{ y: 0, height: expanded ? 'calc(100% - 64px)' : '240px' }}
-      exit={{ y: '100%' }} transition={{ duration: 0.4, ease: EASE_OUT }}>
+      initial={{ scale: 0.16 }} animate={{ scale: 1, height: expanded ? 'calc(100% - 64px)' : '240px' }}
+      exit={{ scale: 0.16 }} transition={{ duration: 0.32, ease: EASE_OUT }}>
       <div className="project-overlay__handle" aria-hidden="true"><span /></div>
       <div className="project-overlay__scroll" data-project-scroll="">
         <header className="project-overlay__header">
+          <img className="project-icon" src={project.image.src} alt="" width="48" height="48" />
           <div><h2 id={titleId}>{project.title}</h2><p className="project-overlay__meta">{project.year} · {project.category}</p></div>
           <button ref={closeRef} type="button" className="project-overlay__close" onClick={onClose} aria-label={closeLabel}>
             <Icon name="plus" size={20} style={{ transform: 'rotate(45deg)' }} />
@@ -196,18 +224,27 @@ function ProjectSheet({ data, project, onClose }: {
           {expanded ? data.ui.less : data.ui.more}<Icon name={expanded ? 'minus' : 'plus'} size={16} />
         </button>
         <div id={detailsId} className="project-overlay__details" inert={!expanded} aria-hidden={!expanded}>
-          {project.tagline ? <p>{project.tagline}</p> : null}
+          <h3>{vi ? 'Ý tưởng' : 'The idea'}</h3>
+          <ContentBlocks blocks={project.details} />
           <img className="project-overlay__image" src={project.image.src} alt={project.image.alt} width="960" height="600" />
           <p className="project-overlay__tech">{project.techStack.join(' / ')}</p>
-          <ContentBlocks blocks={project.details} />
           <h3>{data.ui.role}</h3><ContentBlocks blocks={project.role} />
+          <h3>{vi ? 'Một bài toán' : 'The challenge'}</h3><p>{project.challenge}</p>
+          <h3>{vi ? 'Nếu làm lại' : 'What I’d change'}</h3><p>{project.nextStep}</p>
           <div className="project-overlay__links">
             {project.liveUrl ? <a href={project.liveUrl} target="_blank" rel="noreferrer">{data.ui.live}<Icon size={15} /></a> : null}
             {project.sourceCode ? <a href={project.sourceCode} target="_blank" rel="noreferrer">{data.ui.code}<Icon name="github" size={15} /></a> : null}
           </div>
           {project.images.length ? <section className="project-overlay__gallery" aria-label={data.ui.gallery}>
-            <h3>{data.ui.gallery}</h3>
+            <header><h3>{data.ui.gallery}</h3>
+              {project.images.length > 1 && <>
+                <button aria-label={vi ? 'Ảnh trước' : 'Previous image'} onClick={() => move(-1)}>←</button>
+                <button aria-label={vi ? 'Ảnh sau' : 'Next image'} onClick={() => move(1)}>→</button>
+              </>}
+            </header>
+            <div className="project-strip" ref={strip}>
             {project.images.map((src, index) => <img key={src} src={src} alt={`${project.title} — ${index + 1}`} width="960" height="600" loading="lazy" />)}
+            </div>
           </section> : null}
         </div>
       </div>

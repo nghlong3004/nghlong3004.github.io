@@ -1,15 +1,17 @@
 import type { Language } from '../types'
 import { useState } from 'react'
 import type { ReactNode } from 'react'
-import { TechnologyLoopContext } from '../hooks/useTechnologyLoop'
+import { TechnologyLoopContext, TechnologyMotionContext } from '../hooks/useTechnologyLoop'
 import type { TechnologyLoopRegistry } from '../hooks/useTechnologyLoop'
 import { getTechnologyIcon } from '../lib/technologyIcons'
 import { LogoLoop } from './reactbits/LogoLoop'
 import '../styles/technology-loop.css'
 
-export function TechnologyLoopProvider({ children }: { children: ReactNode }) {
+export function TechnologyLoopProvider({ children, motion = true }: { children: ReactNode; motion?: boolean }) {
   const [registry] = useState<TechnologyLoopRegistry>(() => new Map())
-  return <TechnologyLoopContext.Provider value={registry}>{children}</TechnologyLoopContext.Provider>
+  return <TechnologyMotionContext.Provider value={motion}>
+    <TechnologyLoopContext.Provider value={registry}>{children}</TechnologyLoopContext.Provider>
+  </TechnologyMotionContext.Provider>
 }
 
 export function TechnologyLoop({ technologies, syncKey, language }: {

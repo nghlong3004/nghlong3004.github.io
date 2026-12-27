@@ -42,8 +42,8 @@ test('App navigation selects notifications, clears selection only when leaving, 
   const source = readFileSync(new URL('../src/app/App.tsx', import.meta.url), 'utf8')
   const body = source.match(/const navigate = \(destination: string\) => \{([\s\S]*?)\n  \}/)[1]
   let navigation = { view: 'projects', revision: 2, entryRevision: 1, open: true }, selected = 'vinqa', cancelled = 0
-  const navigate = destination => new Function('destination', 'window', 'entryFrame', 'resolvePortfolioDestination', 'isPortfolioNavigationNoop', 'navigation', 'expandedProject', 'setExpandedProject', 'setNavigation', body)(
-    destination, { cancelAnimationFrame() { cancelled++ } }, { current: 0 }, resolvePortfolioDestination, navigationHelpers.isPortfolioNavigationNoop, navigation, selected,
+  const navigate = (destination, scrollY = 800) => new Function('notify', 'data', 'destination', 'window', 'entryFrame', 'resolvePortfolioDestination', 'isPortfolioNavigationNoop', 'navigation', 'expandedProject', 'setExpandedProject', 'setNavigation', body)(
+    () => {}, { projects: [] }, destination, { scrollY, cancelAnimationFrame() { cancelled++ } }, { current: 0 }, resolvePortfolioDestination, navigationHelpers.isPortfolioNavigationNoop, navigation, selected,
     value => { selected = value }, update => { navigation = update(navigation) },
   )
   navigate('projects')
@@ -70,14 +70,17 @@ test('App navigation selects notifications, clears selection only when leaving, 
   assert.equal(navigation.entryRevision, 4, 'initial fold/open selection does not arm aperture')
   assert.ok(source.includes("({ view: 'home', revision: 0, entryRevision: 0, open: false })"))
   assert.match(source, /const returnToEntry[\s\S]*?setExpandedProject\(null\)[\s\S]*?view: 'home'/)
-  assert.equal((source.match(/onClick=\{\(\) => setLanguage\('/g) || []).length, 2)
-  assert.ok(!/useEffect\([^]*?setExpandedProject/.test(source.split('const navigate')[0]))
+  const previousRevision = navigation.revision
+  navigate('about', 0)
+  assert.equal(navigation.revision, previousRevision + 1, 'scrolling back to the cover allows reopening the same view')
+  assert.ok(source.includes("setLanguage(vi ? 'en' : 'vi')"))
+  assert.ok(source.includes('onLanguage={changeLanguage}'))
   const nav = source.slice(source.indexOf('nav={<nav'))
   assert.deepEqual([...nav.matchAll(/\['(home|work|projects|about|experience|contact)',/g)].map(match => match[1]), ['home', 'about', 'projects', 'work', 'contact'])
   for (const prop of ['contactDraft={contactDraft}', 'onContactDraftChange={changeContactDraft}', 'contactValidation={contactValidation}', 'onContactValidationChange={setContactValidation}']) assert.ok(source.includes(prop))
   assert.doesNotMatch(source, /workFilter|setWorkFilter|onWorkFilterChange/)
   for (const prop of ['screenInteractive={screen}', 'screenInteractivePortrait={screenPortrait}', 'ref={deviceRef}', 'onContactFocusField={focusContactField}']) assert.ok(source.includes(prop))
-  assert.equal((source.match(/<TechnologyLoopProvider>/g) || []).length, 1)
+  assert.equal((source.match(/<TechnologyLoopProvider motion=\{motion\}>/g) || []).length, 1)
   assert.match(source, /deviceRef.current\?\.focusScreenElement\(element\)/)
   assert.doesNotMatch(source, /portfolio-brand|primary-logo-transparent-graphite\.svg/, 'no floating corner logo')
 })
@@ -102,27 +105,40 @@ test('shared authored typography uses Alumni Sans and Geist only', () => {
   assert.match(global, /font-family:\s*'Geist'/)
 })
 
-test('cover has one employer fact/action per copy and retains VinQA navigation in VI/EN', async () => {
+test('cover has one employer fact/action per copy and no project notification in VI/EN', async () => {
   const server = await createServer({ configFile: false, optimizeDeps: { noDiscovery: true }, server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' })
   try {
     const { PortfolioCover } = await server.ssrLoadModule('/src/features/portfolio/components/PortfolioCover.tsx')
     const { portfolio } = await server.ssrLoadModule('/src/features/portfolio/data/portfolio.ts')
+    const { QuickView } = await server.ssrLoadModule('/src/features/portfolio/components/QuickView.tsx')
     const buttons = node => !isValidElement(node) ? [] : [
       ...(node.type === 'button' ? [node] : []),
       ...Children.toArray(node.props.children).flatMap(buttons),
     ]
     for (const language of ['vi', 'en']) for (const compact of [false, true]) {
       const data = portfolio[language], current = data.experience.find(job => job.current)
+      if (!compact) {
+        const quick = renderToStaticMarkup(createElement(QuickView, { data, onExit() {}, onLanguage() {} }))
+        assert.ok(quick.includes(data.profile.name) && quick.includes(data.profile.email))
+        assert.equal((quick.match(/<details>/g) ?? []).length, data.projects.length)
+        assert.doesNotMatch(quick, /<canvas|data-ff-section|portfolio-cover/)
+      }
       const destinations = []
-      const cover = PortfolioCover({ data, time: '12:34', compact, onNavigate: destination => destinations.push(destination) })
+      const cover = PortfolioCover({ data, time: '12:34', date: new Date('2026-12-27T05:34:00Z'), compact, onNavigate: destination => destinations.push(destination) })
       const html = renderToStaticMarkup(cover)
       assert.equal(html.split(current.role).length - 1, 1, `${language}/${compact}: one employer disclosure per cover`)
+      assert.ok(html.includes(data.profile.displayName) && html.includes('cover-date'))
+      assert.ok(html.includes(language === 'vi' ? 'Xem nhanh' : 'Quick view'))
       assert.ok(html.includes(data.profile.role))
       assert.ok(!html.includes('portfolio-cover__status'))
       const cards = buttons(cover).filter(button => button.props.className === 'portfolio-notification')
       cards[0].props.onClick()
-      cards[1].props.onClick()
-      assert.deepEqual(destinations, ['job-current', 'project-vinqa'])
+      const note = buttons(cover).find(button => button.props.className?.includes('portfolio-note'))
+      note.props.onClick()
+      assert.equal(cards.length, 1)
+      assert.ok(html.includes(language === 'vi' ? 'Mình là Long' : 'Hi, I’m Long'))
+      assert.ok(data.projects.every(item => !html.includes(item.title)))
+      assert.deepEqual(destinations, ['job-current', 'about'])
       assert.match(html, /<button type="button" class="portfolio-notification"/)
     }
   } finally { await server.close() }
@@ -135,9 +151,9 @@ test('actual VI/EN view markup contains only the active destination and its appr
     const { portfolio } = await server.ssrLoadModule('/src/features/portfolio/data/portfolio.ts')
     const { PortfolioCover } = await server.ssrLoadModule('/src/features/portfolio/components/PortfolioCover.tsx')
     const { PortfolioContact } = await server.ssrLoadModule('/src/features/portfolio/components/PortfolioContact.tsx')
-    const groups = { home: ['intro', 'employment', 'tools', 'capabilities', 'projects', 'honors', 'impact'], about: ['intro', 'story', 'about-impact', 'about-capabilities', 'about-honors', 'about-employers', 'about-contact'], work: ['experience'], projects: ['projects'], contact: ['contact'] }
+    const groups = { home: ['intro', 'projects', 'employment'], about: ['intro', 'tools'], work: ['experience'], projects: ['projects'], contact: ['contact'] }
     for (const language of ['vi', 'en']) for (const [view, sections] of Object.entries(groups)) {
-      const html = renderToStaticMarkup(createElement(PortfolioScreen, { data: portfolio[language], view, launch: true, expandedProject: 'vinqa', onToggle() {}, onNavigate() {}, workFilter: 'all', onWorkFilterChange() {}, contactDraft: { name: '', email: '', location: '', message: '' }, onContactDraftChange() {}, contactValidation: { touched: {}, submitted: false }, onContactValidationChange() {} }))
+      const html = renderToStaticMarkup(createElement(PortfolioScreen, { data: portfolio[language], view, launch: true, expandedProject: 'vinqa', onToggle() {}, onNavigate() {}, workFilter: 'all', onWorkFilterChange() {}, contactDraft: { name: '', email: '', message: '' }, onContactDraftChange() {}, contactValidation: { touched: {}, submitted: false }, onContactValidationChange() {} }))
       assert.ok(html.includes(`data-portfolio-view="${view}"`))
       assert.ok(html.includes('data-ff-motion="composition"'))
       assert.ok(html.includes('data-ff-section="view-root"'))
@@ -148,10 +164,10 @@ test('actual VI/EN view markup contains only the active destination and its appr
         assert.ok(html.includes('aria-haspopup="dialog"'))
         assert.ok(!html.includes('portfolio-project__details'))
       }
-      if (view === 'about') assert.ok(html.includes('data-mark') && html.includes(portfolio[language].profile.intro))
+      if (view === 'about') assert.ok(html.includes('data-mark') && html.includes('data-technology-loop'))
       if (view === 'about') assert.ok(html.includes(portfolio[language].profile.portrait.src) && html.includes(portfolio[language].profile.portrait.alt) && !html.includes('/portrait/reference.jpg'))
       assert.ok(html.includes('role="region"') && html.includes('tabindex="-1"'))
-      if (view === 'home' || view === 'about') assert.ok(html.includes(portfolio[language].ui.experience))
+      if (view === 'home') assert.ok(html.includes(portfolio[language].ui.experience))
     }
     for (const language of ['vi', 'en']) for (const compact of [false, true]) {
       const portrait = portfolio[language].profile.portrait

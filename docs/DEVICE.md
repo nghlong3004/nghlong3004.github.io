@@ -20,7 +20,7 @@ Public API: `FoldfolioDevice.tsx`, `FoldfolioProps`/`FoldfolioHandle` in `types.
 
 ## Animation and lifecycle
 
-- Idle Float OFF. Rain, indicators and technology loop may animate idle. Explicit motion policy: `prefers-reduced-motion: reduce` still runs intro, smoothing, reveals, snapshots and transitions; no bypass hooks/branches or false stubs. Retain keyboard/focus/labels, no flashes/strobes, complete cleanup.
+- Idle Float OFF. Rain, indicators and technology loop may animate idle. The app maps reduced motion to disabled intro, screen reveals and rain, plus direct scroll tracking. The device retains its fold geometry. Native opening scroll bypasses the additional interpolation. Retain keyboard/focus/labels, no flashes/strobes, complete cleanup.
 - Reusable `fold`: unfold → content → close → call; `open`: stays open while page scroll moves content. App overrides terminal phases. Auto orientation uses viewport width/aspect; designs: landscape 976×660, portrait 358×718 (config/constants.ts).
 - Call JSX functions renderDevice/renderScenes directly; preserve DOM/slots/refs used by scanner/filter/tint. No extra wrappers or conversion to components.
 - geo/live/R and callback refs renderFrame/scan/motionTick/paintScenes/kick own engine state. rAF writes DOM through S, never React state per frame. Preserve render-time callback-ref assignments/dependency arrays unless lifecycle changes are verified.

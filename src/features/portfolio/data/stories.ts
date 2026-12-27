@@ -2,44 +2,28 @@ import type { Language, PortfolioStory } from '../types'
 
 export const stories: Record<Language, PortfolioStory> = {
   "vi": {
-    "intro": "Mình đến với lập trình từ sở thích chơi game và sự tò mò về cách phần mềm được tạo ra. Qua các dự án như Boom Online và Olympic HUMG, mình có dịp thử ý tưởng, sửa lỗi và học thêm từ những lần làm chưa tốt. Mình muốn ghi lại quá trình ấy qua từng dự án cụ thể.",
-    "principles": [
+    "intro": "Mình là Long (Long cong đuôi, mình có hẳn 1 bài về tên là Long cong đuôi con ruồi đút đít, thằng Long thụt thịt con ruồi đút thêm). Mình thích kết bạn, nói chuyện ngoài những giờ làm việc, là 1 người nhiệt huyết, nếu bạn nhờ mình chắc chắn sẽ sắn tay áo lên làm dù nó khó tới đâu.",
+    "notes": [
       {
-        "title": "Hiểu trước khi làm",
-        "body": "Mình bắt đầu bằng việc làm rõ nhu cầu và giới hạn của dự án, rồi chọn cách triển khai vừa đủ."
+        "title": "Hôm ấy định ngủ sớm",
+        "body": "Hôm ấy mình định ngủ sớm thật. Rồi mình ngồi xuống viết code lúc 3 giờ chiều, một mạch đến 6 giờ sáng hôm sau."
       },
       {
-        "title": "Làm từng bước nhỏ",
-        "body": "Mình chia việc thành những phần có thể kiểm tra riêng, thử một cách đơn giản trước rồi điều chỉnh khi cần."
-      },
-      {
-        "title": "Kiểm tra và ghi chép",
-        "body": "Mình cố gắng kiểm tra các thay đổi và ghi lại cách chạy dự án để bản thân và người đọc có thể xem lại."
-      },
-      {
-        "title": "Học từ phản hồi",
-        "body": "Khi có góp ý hoặc gặp lỗi, mình xem lại cách làm và dùng những điều học được cho lần tiếp theo."
+        "title": "Một chi tiết nhỏ",
+        "body": "Nếu đang dùng máy tính, bạn thử thu hẹp cửa sổ xem. Bản lề chiếc điện thoại này sẽ đổi hướng."
       }
     ]
   },
   "en": {
-    "intro": "I came to programming through games and a curiosity about how software is made. Projects like Boom Online and Olympic HUMG gave me room to try ideas, fix mistakes and learn from what did not work. I want to share that process through the projects themselves.",
-    "principles": [
+    "intro": "I’m Long. There’s a whole silly Vietnamese rhyme about my name, starting with “Long cong đuôi”. Outside work, I love meeting people and chatting. I get excited about taking things on, so if you ask me for help, I’ll roll up my sleeves, however hard it looks.",
+    "notes": [
       {
-        "title": "Understand before building",
-        "body": "I start by clarifying a project's needs and constraints, then choose an approach that fits."
+        "title": "So much for an early night",
+        "body": "I sat down to code at 3 in the afternoon. By the time I looked up it was 6 the next morning. That was the night I’d planned to go to bed early."
       },
       {
-        "title": "Take small steps",
-        "body": "I break work into parts I can check independently, try a simple approach first and adjust when needed."
-      },
-      {
-        "title": "Check and document",
-        "body": "I aim to check changes and document how to run each project so I and others can revisit it."
-      },
-      {
-        "title": "Learn from feedback",
-        "body": "Feedback and bugs are a reason to revisit my approach and carry what I learn into the next project."
+        "title": "A small detail",
+        "body": "Reading on a computer? Narrow the window and watch the hinge on this phone change direction."
       }
     ]
   }

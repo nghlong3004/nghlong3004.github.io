@@ -495,6 +495,12 @@ export default function RainGlassBackground({
       pane.draw();
     };
 
+    let pixelBudget = navigator.hardwareConcurrency <= 4 ? 280000 : 900000;
+    let slowFrames = 0;
+    let scrollingUntil = 0;
+    const onScroll = () => { scrollingUntil = performance.now() + 260; };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
     const build = () => {
       const rect = root.getBoundingClientRect();
       const resized =
@@ -504,7 +510,7 @@ export default function RainGlassBackground({
       if (width < 2 || height < 2) {
         return;
       }
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(pixelBudget / (width * height)));
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       pane.resize(canvas.width, canvas.height, width, height);
@@ -532,6 +538,19 @@ export default function RainGlassBackground({
       if (!visible || !ready || disposed) {
         return;
       }
+      // Keep the last painted pane during scroll. Sample only consecutive idle frames.
+      if (now < scrollingUntil || (last && now - last < 32)) {
+        if (now < scrollingUntil) last = 0;
+        raf = requestAnimationFrame(frame);
+        return;
+      }
+      if (last && now - last > 65) {
+        if (++slowFrames >= 6 && pixelBudget > 160000) {
+          pixelBudget = Math.max(160000, pixelBudget / 2);
+          slowFrames = 0;
+          build();
+        }
+      } else slowFrames = 0;
       const dt = Math.min((now - (last || now - 16)) / 1000, 1 / 20);
       last = now;
       // New drops land; now and then one lands on another and gets heavy.
@@ -680,6 +699,7 @@ export default function RainGlassBackground({
 
     return () => {
       disposed = true;
+      window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(raf);
       image.onload = null;
       image.onerror = null;

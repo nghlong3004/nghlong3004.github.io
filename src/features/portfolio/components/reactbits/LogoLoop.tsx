@@ -23,7 +23,7 @@ export function LogoLoop({ logos, syncKey, ariaLabel }: {
   const first = useRef<HTMLUListElement>(null)
   const period = useRef(0)
   const [copies, setCopies] = useState(2)
-  const { root, refresh } = useTechnologyLoop(syncKey, ({ distance, intro }) => {
+  const { root, refresh, motion } = useTechnologyLoop(syncKey, ({ distance, intro }) => {
     if (!track.current || !period.current) return
     track.current.style.transform = `translate3d(${-distance % period.current}px,0,0)`
     track.current.style.opacity = String(intro)
@@ -33,6 +33,13 @@ export function LogoLoop({ logos, syncKey, ariaLabel }: {
     const element = root.current
     const list = first.current
     if (!element || !list) return
+    if (!motion) {
+      if (track.current) {
+        track.current.style.transform = 'none'
+        track.current.style.opacity = '1'
+      }
+      return
+    }
     const measure = () => {
       // Offsets/client sizes are layout pixels, unaffected by folding/perspective transforms.
       period.current = list.offsetWidth
@@ -48,12 +55,12 @@ export function LogoLoop({ logos, syncKey, ariaLabel }: {
     let alive = true
     void document.fonts?.ready.then(() => { if (alive) measure() })
     return () => { alive = false; observer?.disconnect(); window.removeEventListener('resize', measure) }
-  }, [logos, root, refresh])
+  }, [logos, root, refresh, motion])
 
   return <div className="technology-loop" ref={root} data-technology-loop={syncKey}>
-    <div className="logoloop logoloop--horizontal logoloop--scale-hover" role="region" aria-label={ariaLabel} tabIndex={0}>
+    <div key={motion ? 'loop' : 'static'} className="logoloop logoloop--horizontal logoloop--scale-hover" style={motion ? undefined : { overflowX: 'auto' }} role="region" aria-label={ariaLabel} tabIndex={0}>
       <div className="logoloop__track" ref={track}>
-        {Array.from({ length: copies }, (_, copy) => <ul
+        {Array.from({ length: motion ? copies : 1 }, (_, copy) => <ul
           className="logoloop__list" role="list" key={copy} ref={copy === 0 ? first : undefined}
           aria-hidden={copy === 0 ? undefined : true} inert={copy === 0 ? undefined : true}
         >

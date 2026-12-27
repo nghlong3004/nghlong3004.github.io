@@ -4,7 +4,6 @@ export type PortfolioView = 'home' | 'about' | 'projects' | 'work' | 'contact'
 export interface PortfolioContactDraft {
   name: string
   email: string
-  location: string
   message: string
 }
 
@@ -53,7 +52,8 @@ export interface PortfolioProject {
   year: string
   outcome: string
   summary: string
-  tagline?: string
+  challenge: string
+  nextStep: string
   image: { src: string; alt: string }
   images: string[]
   techStack: string[]
@@ -65,7 +65,7 @@ export interface PortfolioProject {
 
 export interface PortfolioStory {
   intro: string
-  principles: { title: string; body: string }[]
+  notes: { title: string; body: string }[]
 }
 
 export interface PortfolioExperience {
@@ -113,7 +113,6 @@ export interface PortfolioLabels {
   work: string
   archive: string
   intro: string
-  story: string
   experience: string
   projects: string
   impact: string
@@ -129,7 +128,6 @@ export interface PortfolioLabels {
   current: string
   employmentNotificationTitle: string
   employmentNotificationSubtitle: string
-  projectNotification: string
   contactNotification: string
   coverHint: string
   contactHeading: string

@@ -6,12 +6,13 @@ import { SNAP_ID, takeSnapshot, releaseSnapshot } from "../engine/snapshots"
 import type { GeometryState, Geometry, IntroConfig } from "../engine/types"
 
 export function usePageTransitions({
-    R, introCfg, geo, isCanvas, introLive, kick, G, fadeIn,
+    R, introCfg, geo, isCanvas, introLive, kick, G, fadeIn, snapshotOnExit = true,
 }: {
     R: DeviceRefs
     introCfg: IntroConfig
     geo: RefObject<GeometryState>
     isCanvas: boolean
+    snapshotOnExit?: boolean
     introLive: boolean
     kick: RefObject<() => void>
     G: Geometry
@@ -177,9 +178,9 @@ export function usePageTransitions({
         return () => {
             // Decide before ending: cleanup must never promote an unfinished curtain to a page snapshot.
             const interrupted = cancelIntro?.() ?? false
-            if (!interrupted && R.stage.current) takeSnapshot(R.stage.current)
+            if (snapshotOnExit && !interrupted && R.stage.current) takeSnapshot(R.stage.current)
         }
-    }, [isCanvas])
+    }, [isCanvas, snapshotOnExit])
     useEffect(() => {
         const snapshot = adopted.current
         if (!snapshot || isCanvas || typeof window === "undefined")

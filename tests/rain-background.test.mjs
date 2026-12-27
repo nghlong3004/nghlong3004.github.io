@@ -56,10 +56,10 @@ test('background has no demo content, supports optional content, and uses one lo
   const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' })
   try {
     const { default: RainGlassBackground } = await server.ssrLoadModule('/src/app/components/kokonut/RainGlassBackground.tsx')
-    const html = renderToStaticMarkup(createElement(RainGlassBackground, { src: '/portrait/entry-wallpaper.jpg', interactive: false }))
+    const html = renderToStaticMarkup(createElement(RainGlassBackground, { src: '/portrait/night-portrait.jpg', interactive: false }))
     assert.equal((html.match(/<canvas/g) || []).length, 1)
     assert.doesNotMatch(html, /<h2|<a |cabins|Stay in|unsplash/i)
-    assert.match(renderToStaticMarkup(createElement(RainGlassBackground, { src: '/portrait/entry-wallpaper.jpg', title: 'Rain' }, 'Content')), /Rain<\/h2>Content/)
+    assert.match(renderToStaticMarkup(createElement(RainGlassBackground, { src: '/portrait/night-portrait.jpg', title: 'Rain' }, 'Content')), /Rain<\/h2>Content/)
     const app = read('src/app/App.tsx')
     assert.equal((app.match(/<RainGlassBackground\b/g) || []).length, 1)
     assert.match(app, /src=\{data.profile.portrait.src\} rain=\{0.6\} interactive=\{false\}/)

@@ -247,15 +247,21 @@ export function useScreenNavigationRequest({ request, rootRef, measureRef, refs,
     if (top === null) return
     const destination = getSectionScrollY(rootTop, top, g)
     const unfolded = g.mode === 'open' || live.current.pe >= 0.999
-    if (unfolded || document.visibilityState === 'hidden') jump.current(destination)
-    else window.scrollTo({ top: destination, behavior: 'smooth' })
+    if (unfolded || request.instant || document.visibilityState === 'hidden') jump.current(destination)
+    else {
+      live.current.nativeScroll = true
+      window.scrollTo({ top: destination, behavior: 'smooth' })
+    }
     previous.current = { rootTop, mode: g.mode, s: g.s, U1: g.U1, U2: g.U2,
       U3: g.U3, innerMax: g.innerMax, Hs: g.Hs, port: g.port }
 
     let frame = 0
     let attempts = 0
     const events = ['wheel', 'touchstart', 'pointerdown', 'keydown']
-    const detach = () => events.forEach(event => window.removeEventListener(event, interrupt))
+    const detach = () => {
+      live.current.nativeScroll = false
+      events.forEach(event => window.removeEventListener(event, interrupt))
+    }
     const interrupt = () => {
       settled.current = request.key
       detach()
@@ -288,7 +294,7 @@ export function useScreenNavigationRequest({ request, rootRef, measureRef, refs,
       window.cancelAnimationFrame(frame)
       detach()
     }
-  }, [request?.key, request?.target, contentH, isCanvas,
+  }, [request?.key, request?.target, request?.instant, contentH, isCanvas,
     geometry.current.s, geometry.current.U1, geometry.current.U2, geometry.current.U3,
     geometry.current.Hs, geometry.current.port])
 }

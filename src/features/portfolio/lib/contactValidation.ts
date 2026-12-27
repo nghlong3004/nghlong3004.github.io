@@ -8,7 +8,7 @@ export function validateContactDraft(draft: PortfolioContactDraft, language: Lan
   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(draft.email.trim())) {
     errors.email = vi ? 'Vui lòng nhập địa chỉ email hợp lệ.' : 'Please enter a valid email address.'
   }
-  if (!draft.message.trim()) errors.message = vi ? 'Vui lòng nhập nội dung về dự án.' : 'Please enter a message about your project.'
+  if (!draft.message.trim()) errors.message = vi ? 'Vui lòng nhập lời nhắn.' : 'Please enter a message.'
   return errors
 }
 

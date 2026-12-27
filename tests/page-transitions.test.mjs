@@ -16,7 +16,7 @@ const resolver = registerHooks({ resolve(specifier, context, next) {
 const { usePageTransitions: runPageTransitions } = await import('../src/features/foldfolio/hooks/usePageTransitions.ts')
 resolver.deregister()
 
-function fixture({ seen = false, reduced = false, hidden = false, snapshot = null } = {}) {
+function fixture({ seen = false, reduced = false, hidden = false, snapshotOnExit, snapshot = null } = {}) {
   let now = 100, next = 0, writes = 0
   const frames = new Map(), timers = new Map(), slots = [], storage = new Map(seen ? [['ff-seen', '1']] : [])
   class Target extends EventTarget {
@@ -48,13 +48,18 @@ function fixture({ seen = false, reduced = false, hidden = false, snapshot = nul
     restore() { Object.assign(globalThis,original) },
   }
   Object.assign(globalThis,{window,document,performance:{now:()=>now},__pageEffects:f})
-  runPageTransitions({R,introCfg:{on:true,speed:1},geo:f.geo,isCanvas:false,introLive:true,kick:{current:()=>{}},G:{H:660},fadeIn:f.fadeIn})
+  runPageTransitions({R,snapshotOnExit,introCfg:{on:true,speed:1},geo:f.geo,isCanvas:false,introLive:true,kick:{current:()=>{}},G:{H:660},fadeIn:f.fadeIn})
   f.setup()
   return f
 }
 function check(name, options, run) {
   test(name,()=>{const f=fixture(options);try{run(f)}finally{f.restore()}})
 }
+
+check('native reading view can replace a settled device without an exit clone', {seen:true,snapshotOnExit:false}, f=>{
+  f.cleanup()
+  assert.equal(f.takes.length,0)
+})
 
 check('cold intro retains nominal phases and releases every owned callback on completion', {}, f=>{
   assert.equal(f.R.iDev.current.style.opacity,'0')

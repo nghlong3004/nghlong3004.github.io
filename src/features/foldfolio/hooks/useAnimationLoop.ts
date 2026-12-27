@@ -82,7 +82,7 @@ export function useAnimationLoop({
             const target = readTarget()
             const dt = last ? Math.min(64, t - last) : 16.7
             last = t
-            if (cur < 0 || isCanvas) cur = target
+            if (cur < 0 || isCanvas || live.current.nativeScroll) cur = target
             else {
                 const a =
                     1 -

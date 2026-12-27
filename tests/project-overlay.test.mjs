@@ -19,6 +19,7 @@ test('controlled device drawer exposes one localized dialog, real project conten
         assert.ok(html.includes(language === 'vi' ? 'Đóng dự án' : 'Close project'))
         assert.ok(html.includes(project.title) && html.includes(project.image.src))
         assert.ok(html.includes('aria-expanded="false"') && html.includes('inert=""'))
+        assert.ok(html.includes(project.challenge) && html.includes(project.nextStep))
         for (const image of project.images) assert.ok(html.includes(image))
         for (const url of [project.liveUrl, project.sourceCode].filter(Boolean)) assert.ok(html.includes(url.replaceAll('&', '&amp;')))
         for (const label of [data.ui.role, data.ui.more]) assert.ok(html.includes(label))

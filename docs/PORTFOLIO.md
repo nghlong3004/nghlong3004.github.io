@@ -4,13 +4,13 @@ Read only the section relevant to the change. Paths are under `src/features/port
 
 ## Data and language
 
-- `data/portfolio.ts` assembles VI/EN section files; `links.ts` is shared. New sections: model → bilingual data → component → PortfolioScreen. Projects use summary, techStack, optional live/source links, images/gallery and paragraph/list `ContentBlock[]` details/role; no raw HTML/parser.
-- Language: valid stored `lang` → first supported browser VI/EN preference → VI. Persist explicit choices only. Selector stays hidden; synchronize content, notifications, HTML lang/description.
+- `data/portfolio.ts` assembles VI/EN section files; `links.ts` is shared. New sections: model → bilingual data → component → PortfolioScreen. Projects use summary, challenge, nextStep, techStack, optional live/source links, images/gallery and paragraph/list `ContentBlock[]` details/role; no raw HTML/parser.
+- Language: valid stored `lang` → first supported browser VI/EN preference → VI. Persist explicit choices only. Switch on the cover or in Quick View and synchronize content, notifications, HTML lang/description.
 
 ## Portraits
 
-- All portraits use unchanged original `public/portrait/entry-wallpaper.jpg`, wired through `data/portrait.ts` → `data.profile.portrait` props. Share VI/EN src with truthful localized alt; do not identify the subject as the owner. Portrait renders a normal img; no copies, regeneration or screenshot-specific SVG crops.
-- Only `.portfolio-cover__portrait` fills the SCREEN (`inset:0`, `object-fit:cover`, responsive focal point); preserve scrims, About's panel and final's small circle. Never cover browser/hardware. Keep any legacy `public/portrait/reference.jpg` and `public/tmp/` assets as unrendered references; no old stock portraits as awards.
+- All portraits use unchanged original `public/portrait/night-portrait.jpg`, wired through `data/portrait.ts` → `data.profile.portrait` props. Share VI/EN src with truthful localized alt; do not identify the subject as the owner. Portrait renders a normal img; no copies, regeneration or screenshot-specific SVG crops.
+- Only `.portfolio-cover__portrait` fills the SCREEN (`inset:0`, `object-fit:cover`, responsive focal point); preserve scrims, About's panel and final's small circle. Never cover browser/hardware. Keep `public/portrait/entry-wallpaper.jpg` and any legacy `public/portrait/reference.jpg` and `public/tmp/` assets as unrendered references; no old stock portraits as awards.
 
 ## Typography
 

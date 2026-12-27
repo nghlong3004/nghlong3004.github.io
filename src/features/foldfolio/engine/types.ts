@@ -52,6 +52,7 @@ export type LiveState = {
     tint: string
     bars: HTMLElement[] | null
     rc: string
+    nativeScroll?: boolean
     pe: number
 }
 export type TintSection = {

@@ -28,10 +28,10 @@ export const experiences: Record<Language, PortfolioExperience[]> = {
         "Docker"
       ],
       "highlights": [
-        "Chuyển các quy trình QC thực tế thành tính năng trên platform và tài liệu C4 architecture.",
-        "Xây dựng các tính năng Spring Boot cho projects, target API connectors, datasets, rubrics và evaluation runs.",
-        "Triển khai quy trình evaluation bất đồng bộ bằng Redis workers và Promptfoo execution.",
-        "Xây dựng luồng xác thực OAuth2/JWT, owner-scoped APIs và cơ chế mã hóa API keys."
+        "Mình cùng đội kiểm thử xác định những bước cần tự động hóa và vẽ lại luồng xử lý bằng sơ đồ C4.",
+        "Mình viết API bằng Spring Boot để quản lý bộ câu hỏi, tiêu chí chấm và kết quả từng lượt chạy.",
+        "Mình dùng Redis để xếp hàng các lượt kiểm thử, rồi dùng Promptfoo để chạy từng bộ đề.",
+        "Mình tích hợp đăng nhập OAuth2, kiểm tra quyền truy cập từng dự án và mã hóa khóa API."
       ]
     }
   ],
@@ -62,10 +62,10 @@ export const experiences: Record<Language, PortfolioExperience[]> = {
         "Docker"
       ],
       "highlights": [
-        "Translated real QC workflows into platform features and C4 architecture documentation.",
-        "Built Spring Boot backend features for projects, target API connectors, datasets, rubrics and evaluation runs.",
-        "Implemented async evaluation processing with Redis-backed jobs/workers and Promptfoo execution.",
-        "Built secure OAuth2/JWT auth flows with owner-scoped APIs and encrypted API keys."
+        "I mapped the testing team’s workflow in C4 diagrams to identify steps we could automate.",
+        "I wrote Spring Boot APIs for question sets, scoring criteria and test results.",
+        "I queued test runs in Redis and ran the suites with Promptfoo.",
+        "I added OAuth2 sign-in, checked access to each project and encrypted API keys."
       ]
     }
   ]

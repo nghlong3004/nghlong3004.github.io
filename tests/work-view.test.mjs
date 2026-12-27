@@ -36,12 +36,10 @@ test('Work renders only real bilingual employment history and preserves the curr
       const tree = WorkView(props)
       const html = renderToStaticMarkup(createElement(WorkView, props))
       assert.equal((html.match(/<h1>/g) || []).length, 1)
-      assert.ok(html.includes(`<h1>${escape(data.ui.work)}</h1>`))
+      assert.ok(html.includes(`<h1>${escape(data.ui.experience)}</h1>`))
       assert.match(html, /class="pf-page pf-work" data-ff-surface="true"/)
       assert.match(html, /data-framer-component-type="RichTextContainer"><h1>/)
-      assert.ok(html.includes(language === 'vi'
-        ? 'Nơi tôi đang làm việc và kinh nghiệm từ kỳ thực tập trước đây.'
-        : 'Where I work now and experience from my previous internship.'))
+      assert.ok(!html.includes('pf-work__intro'))
       assert.equal((html.match(/<article /g) || []).length, data.experience.length)
       assert.equal((html.match(/<section /g) || []).length, 1)
       assert.equal((html.match(/<footer\b/g) || []).length, 1)

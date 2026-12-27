@@ -14,7 +14,7 @@ const resolver = registerHooks({ resolve(specifier, context, next) {
 const { useDeviceViewport } = await import('../src/features/foldfolio/hooks/useDeviceViewport.ts')
 resolver.deregister()
 
-function fixture({ touch = true, stableHeight = 660, width = 390, height = 820, canvas = false } = {}) {
+function ViewportFixture({ touch = true, stableHeight = 660, width = 390, height = 820, canvas = false } = {}) {
   const originals = Object.fromEntries(['window', 'document', 'ResizeObserver', '__viewportTest'].map(key => [key, globalThis[key]]))
   const listeners = new Set(), mediaListeners = new Set(), nodes = new Set(), observers = []
   const state = { changes: 0 }, root = { offsetWidth: width }
@@ -48,7 +48,7 @@ function fixture({ touch = true, stableHeight = 660, width = 390, height = 820, 
 }
 
 test('touch geometry starts at svh before paint, even when loaded with browser chrome hidden', () => {
-  const f = fixture()
+  const f = ViewportFixture()
   try {
     assert.deepEqual(f.state.value, { w: 390, h: 660 })
     assert.equal(f.nodes.size, 1)
@@ -69,7 +69,7 @@ test('touch geometry starts at svh before paint, even when loaded with browser c
 })
 
 test('rotation and container resizing update touch geometry without following landscape toolbars', () => {
-  const f = fixture()
+  const f = ViewportFixture()
   try {
     f.resize(844, 390, 320)
     assert.deepEqual(f.state.value, { w: 844, h: 320 })
@@ -84,7 +84,7 @@ test('rotation and container resizing update touch geometry without following la
 })
 
 test('desktop resizes remain live, including narrow windows and input-device changes', () => {
-  const f = fixture({ touch: false })
+  const f = ViewportFixture({ touch: false })
   try {
     f.resize(390, 880)
     assert.deepEqual(f.state.value, { w: 390, h: 880 })
@@ -95,7 +95,7 @@ test('desktop resizes remain live, including narrow windows and input-device cha
 })
 
 test('legacy touch fallback locks height until width changes and survives replay', () => {
-  const f = fixture({ stableHeight: 0 })
+  const f = ViewportFixture({ stableHeight: 0 })
   try {
     f.resize(390, 1020)
     assert.deepEqual(f.state.value, { w: 390, h: 820 })
@@ -109,7 +109,7 @@ test('legacy touch fallback locks height until width changes and survives replay
 })
 
 test('Framer canvas retains its fixed 820px height without mounting a probe', () => {
-  const f = fixture({ canvas: true })
+  const f = ViewportFixture({ canvas: true })
   try {
     assert.equal(f.nodes.size, 0)
     f.resize(900, 400, 300)

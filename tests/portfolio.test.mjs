@@ -30,11 +30,12 @@ test('both languages have matching collections and unique stable project identif
     assert.ok(data.vi.length > 0, `${name} must not be empty`)
     assert.equal(data.vi.length, data.en.length, `${name} must have matching translations`)
   }
-  assert.ok(stories.vi.principles.length > 0)
-  assert.equal(stories.vi.principles.length, stories.en.principles.length)
+  assert.ok(stories.vi.notes.length > 0)
+  assert.equal(stories.vi.notes.length, stories.en.notes.length)
   for (const language of ['vi', 'en']) {
     const ids = projects[language].map(project => project.id)
     assert.ok(ids.every(id => typeof id === 'string' && id.trim()))
+    assert.ok(!ids.includes('llm-proxy') && !ids.includes('foldfolio'))
     assert.equal(new Set(ids).size, ids.length, 'project IDs must be unique')
     assert.equal(profiles[language].email, 'nghlong3004@gmail.com')
     assert.equal(profiles[language].displayName, 'HOANG LONG')
@@ -64,15 +65,15 @@ test('all project screenshots and company logos resolve locally', () => {
 
 test('all localized portraits share the supplied original photo with neutral alt text', () => {
   for (const lang of ['vi', 'en']) {
-    assert.equal(portraits[lang].src, '/portrait/entry-wallpaper.jpg')
+    assert.equal(portraits[lang].src, '/portrait/night-portrait.jpg')
     assert.equal(profiles[lang].portrait, portraits[lang])
     assert.equal('referenceCrop' in portraits[lang], false)
     assert.ok(!portraits[lang].alt.includes(profiles[lang].name))
   }
-  assert.equal(portraits.vi.alt, 'Ảnh chân dung do người dùng cung cấp')
-  assert.equal(portraits.en.alt, 'User-supplied portrait photograph')
+  assert.equal(portraits.vi.alt, 'Bóng người trước tòa nhà sáng đèn về đêm')
+  assert.equal(portraits.en.alt, 'A person silhouetted against a brightly lit building at night')
   const bytes = readFileSync(new URL(`../public${portraits.vi.src}`, import.meta.url))
-  assert.equal(createHash('sha256').update(bytes).digest('hex'), '0f51f12fbfdd28f6f0d091a0eb2fdf5f9b3440bdb6bf0246157c266fddb34df2')
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), 'a6404fe2efc66bfd9551169a257eabe6098886e4e1ada24f931a842ed0d7b7ee')
 })
 
 test('social destinations preserve the shared username and recognizable icon identity', () => {
@@ -80,7 +81,7 @@ test('social destinations preserve the shared username and recognizable icon ide
     ['Email', 'mailto:nghlong3004@gmail.com', 'mail'],
     ['GitHub', 'https://github.com/nghlong3004', 'github'],
     ['LinkedIn', 'https://www.linkedin.com/in/nghlong3004', 'linkedin'],
-    ['Instagram', 'https://www.instagram.com/nghlong3004', 'instagram'],
+    ['Instagram', 'https://www.instagram.com/nghlong.3004', 'instagram'],
     ['Facebook', 'https://fb.com/nghlong3004', 'facebook'],
   ])
   assert.equal(experiences.vi.find(job => job.current).role, 'Đang làm việc tại VinFast')

@@ -2,15 +2,15 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { validateContactDraft, visibleContactErrors } from '../src/features/portfolio/lib/contactValidation.ts'
 
-test('typed contact validator requires trimmed name/email/message and accepts optional location in VI/EN', () => {
+test('typed contact validator requires trimmed name/email/message in VI/EN', () => {
   for (const language of ['vi', 'en']) {
-    const empty = { name: ' \t', email: ' \n', location: '', message: '\n\t' }
+    const empty = { name: ' \t', email: ' \n', message: '\n\t' }
     const errors = validateContactDraft(empty, language)
     assert.deepEqual(Object.keys(errors), ['name', 'email', 'message'], 'first invalid follows form order')
     assert.equal(errors.name, language === 'vi' ? 'Vui lòng nhập họ tên.' : 'Please enter your name.')
     assert.equal(errors.email, language === 'vi' ? 'Vui lòng nhập email.' : 'Please enter your email.')
-    assert.equal(errors.message, language === 'vi' ? 'Vui lòng nhập nội dung về dự án.' : 'Please enter a message about your project.')
-    const valid = { name: ' Visitor ', email: ' visitor+brief@example.com ', location: '', message: ' Hello\nworld ' }
+    assert.equal(errors.message, language === 'vi' ? 'Vui lòng nhập lời nhắn.' : 'Please enter a message.')
+    const valid = { name: ' Visitor ', email: ' visitor+brief@example.com ', message: ' Hello\nworld ' }
     assert.deepEqual(validateContactDraft(valid, language), {})
     for (const email of ['invalid', 'a@', '@example.com', 'a b@example.com', 'a@example', 'a@@example.com', 'a@example.com\r\nBcc: other@example.com']) {
       assert.deepEqual(Object.keys(validateContactDraft({ ...valid, email }, language)), ['email'])
