@@ -109,26 +109,19 @@ test('cover has one employer fact/action per copy and no project notification in
   try {
     const { PortfolioCover } = await server.ssrLoadModule('/src/features/portfolio/components/PortfolioCover.tsx')
     const { portfolio } = await server.ssrLoadModule('/src/features/portfolio/data/portfolio.ts')
-    const { QuickView } = await server.ssrLoadModule('/src/features/portfolio/components/QuickView.tsx')
     const buttons = node => !isValidElement(node) ? [] : [
       ...(node.type === 'button' ? [node] : []),
       ...Children.toArray(node.props.children).flatMap(buttons),
     ]
     for (const language of ['vi', 'en']) for (const compact of [false, true]) {
       const data = portfolio[language], current = data.experience.find(job => job.current)
-      if (!compact) {
-        const quick = renderToStaticMarkup(createElement(QuickView, { data, onExit() {}, onLanguage() {} }))
-        assert.ok(quick.includes(data.profile.name) && quick.includes(data.profile.email))
-        assert.equal((quick.match(/<details>/g) ?? []).length, data.projects.length)
-        assert.doesNotMatch(quick, /<canvas|data-ff-section|portfolio-cover/)
-      }
       const destinations = []
       const cover = PortfolioCover({ data, time: '12:34', date: new Date('2026-12-27T05:34:00Z'), compact, onNavigate: destination => destinations.push(destination) })
       const html = renderToStaticMarkup(cover)
       assert.equal(html.split(current.role).length - 1, 1, `${language}/${compact}: one employer disclosure per cover`)
       assert.ok(html.includes(current.logoDark))
       assert.ok(html.includes(data.profile.displayName) && html.includes('cover-date'))
-      assert.ok(html.includes(language === 'vi' ? 'Xem nhanh' : 'Quick view'))
+      assert.doesNotMatch(html, /Xem nhanh|Quick view/)
       assert.ok(html.includes(data.profile.role))
       assert.ok(!html.includes('portfolio-cover__status'))
       const cards = buttons(cover).filter(button => button.props.className === 'portfolio-notification')

@@ -31,6 +31,7 @@ import { LITE_CSS, MOTION_CSS, abs, fill } from "./styles/motion"
 import type { FoldfolioProps, Finish, Scene, ScreenMotion } from "./types"
 import type { GeometryState, LiveState, TintSection } from "./engine/types"
 import { useIsoLayoutEffect } from "./hooks/useIsoLayoutEffect"
+import { useFoldGesture } from "./hooks/useFoldGesture"
 import { useDeviceRefs } from "./hooks/useDeviceRefs"
 import { useDeviceViewport } from "./hooks/useDeviceViewport"
 import { useSectionNavigation, useScreenNavigationRequest } from "./hooks/useSectionNavigation"
@@ -430,6 +431,7 @@ export default function FoldfolioDevice(props: FoldfolioProps) {
         request: props.screenNavigation, rootRef, measureRef, refs: R, geometry: geo,
         live, jump, cancelSection, contentH, setContentH, isCanvas,
     })
+    useFoldGesture(rootRef, R.dev, topRef, live, isCanvas ? 0 : U1, props.onFold)
     useIsoLayoutEffect(() => armEntry.current())
     // Navigation remaps the old scroll offset before the new fold geometry can
     // briefly hide an otherwise focused flat screen during viewport resize.

@@ -6,7 +6,7 @@
  */
 import { useEffectEvent, useId, useLayoutEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import type { PortfolioData, PortfolioProject } from '../../types'
+import type { PortfolioData, PortfolioExperience, PortfolioProject } from '../../types'
 import { ContentBlocks } from '../ContentBlocks'
 import { Icon } from '../Icon'
 import '../../styles/project-overlay.css'
@@ -24,23 +24,25 @@ function visible(element: HTMLElement, inViewport = true) {
   return box.width > 0 && box.height > 0 && (!inViewport || box.bottom > 0 && box.top < window.innerHeight)
 }
 
-export function ProjectOverlay({ data, projectId, onClose }: {
+export function ProjectOverlay({ data, projectId, employer, onClose }: {
   data: PortfolioData
   projectId: string | null
+  employer?: string | null
   onClose: () => void
 }) {
   const project = data.projects.find(({ id }) => id === projectId)
+  const job = data.experience.find(item => !item.current && item.company === employer)
   return <AnimatePresence mode="wait">
-    {project ? <ProjectSheet key={project.id} data={data} project={project} onClose={onClose} /> : null}
+    {job ? <DetailSheet key={job.company} data={data} job={job} onClose={onClose} />
+      : project ? <DetailSheet key={project.id} data={data} project={project} onClose={onClose} /> : null}
   </AnimatePresence>
 }
 
-function ProjectSheet({ data, project, onClose }: {
+function DetailSheet({ data, project, job, onClose }: {
   data: PortfolioData
-  project: PortfolioProject
   onClose: () => void
-}) {
-  const [expanded, setExpanded] = useState(false)
+} & ({ project: PortfolioProject; job?: never } | { job: PortfolioExperience; project?: never })) {
+  const [expanded, setExpanded] = useState(Boolean(job))
   const rootRef = useRef<HTMLDivElement>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
@@ -48,7 +50,7 @@ function ProjectSheet({ data, project, onClose }: {
   const vi = data.ui.language === 'Ngôn ngữ'
   const move = (direction: number) => {
     const gallery = strip.current
-    if (!gallery) return
+    if (!gallery || !project) return
     const page = Math.round(gallery.scrollLeft / gallery.clientWidth)
     const next = (page + direction + project.images.length) % project.images.length
     gallery.scrollTo({ left: next * gallery.clientWidth })
@@ -59,7 +61,7 @@ function ProjectSheet({ data, project, onClose }: {
   const summaryId = `${prefix}-summary`
   const detailsId = `${prefix}-details`
   // Existing labels are the language signal; no storage or independent language state.
-  const closeLabel = data.ui.language === 'Ngôn ngữ' ? 'Đóng dự án' : 'Close project'
+  const closeLabel = job ? (vi ? 'Đóng chi tiết công việc' : 'Close work details') : (vi ? 'Đóng dự án' : 'Close project')
 
   useLayoutEffect(() => {
     const root = rootRef.current!
@@ -192,14 +194,15 @@ function ProjectSheet({ data, project, onClose }: {
       if (trigger && trigger !== document.body && trigger !== document.documentElement && visible(trigger)) trigger.focus({ preventScroll: true })
       else if (device) {
         const fallback = Array.from(device.querySelectorAll<HTMLElement>(
-          `[data-ff-section="project-${CSS.escape(project.id)}"] button, .portfolio-nav button[data-portfolio-destination="projects"]`
+          job ? `button[data-employer="${CSS.escape(job.company)}"], .portfolio-nav button[data-portfolio-destination="work"]`
+            : `[data-ff-section="project-${CSS.escape(project.id)}"] button, .portfolio-nav button[data-portfolio-destination="projects"]`
         )).find(node => visible(node)) ?? Array.from(device.querySelectorAll<HTMLElement>('[data-portfolio-view]')).find(node => visible(node))
         fallback?.focus({ preventScroll: true })
       }
     }
-  }, [project.id])
+  }, [job, project])
 
-  return <motion.div ref={rootRef} className="project-overlay" data-project-overlay=""
+  return <motion.div ref={rootRef} className="project-overlay" data-project-overlay="" data-work-detail={job ? true : undefined}
     initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3, ease: EASE_OUT }}>
     <div className="project-overlay__backdrop" onClick={onClose} aria-hidden="true" />
     <motion.div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} aria-describedby={summaryId}
@@ -209,44 +212,58 @@ function ProjectSheet({ data, project, onClose }: {
       <div className="project-overlay__handle" aria-hidden="true"><span /></div>
       <div className="project-overlay__scroll" data-project-scroll="">
         <header className="project-overlay__header">
-          <img className="project-icon" src={project.image.src} alt="" width="48" height="48" />
-          <div><h2 id={titleId}>{project.title}</h2><p className="project-overlay__meta">{project.year} · {project.category}</p></div>
+          {project && <img className="project-icon" src={project.image.src} alt="" width="48" height="48" />}
+          <div>
+            <h2 id={titleId}>{job ? job.company : project.title}</h2>
+            <p className="project-overlay__meta">{job ? job.period : `${project.year} · ${project.category}`}</p>
+          </div>
           <button ref={closeRef} type="button" className="project-overlay__close" onClick={onClose} aria-label={closeLabel}>
             <Icon name="plus" size={20} style={{ transform: 'rotate(45deg)' }} />
           </button>
         </header>
-        <p id={summaryId} className="project-overlay__summary">{project.summary}</p>
-        <button type="button" className="project-overlay__expand" aria-expanded={expanded} aria-controls={detailsId}
-          onClick={event => {
-            event.currentTarget.closest<HTMLElement>('[data-project-scroll]')?.scrollTo({ top: 0 })
-            setExpanded(value => !value)
-          }}>
-          {expanded ? data.ui.less : data.ui.more}<Icon name={expanded ? 'minus' : 'plus'} size={16} />
-        </button>
-        <div id={detailsId} className="project-overlay__details" inert={!expanded} aria-hidden={!expanded}>
-          <h3>{vi ? 'Ý tưởng' : 'The idea'}</h3>
-          <ContentBlocks blocks={project.details} />
-          <img className="project-overlay__image" src={project.image.src} alt={project.image.alt} width="960" height="600" />
-          <p className="project-overlay__tech">{project.techStack.join(' / ')}</p>
-          <h3>{data.ui.role}</h3><ContentBlocks blocks={project.role} />
-          <h3>{vi ? 'Một bài toán' : 'The challenge'}</h3><p>{project.challenge}</p>
-          <h3>{vi ? 'Nếu làm lại' : 'What I’d change'}</h3><p>{project.nextStep}</p>
-          <div className="project-overlay__links">
-            {project.liveUrl ? <a href={project.liveUrl} target="_blank" rel="noreferrer">{data.ui.live}<Icon size={15} /></a> : null}
-            {project.sourceCode ? <a href={project.sourceCode} target="_blank" rel="noreferrer">{data.ui.code}<Icon name="github" size={15} /></a> : null}
-          </div>
-          {project.images.length ? <section className="project-overlay__gallery" aria-label={data.ui.gallery}>
-            <header><h3>{data.ui.gallery}</h3>
-              {project.images.length > 1 && <>
-                <button aria-label={vi ? 'Ảnh trước' : 'Previous image'} onClick={() => move(-1)}>←</button>
-                <button aria-label={vi ? 'Ảnh sau' : 'Next image'} onClick={() => move(1)}>→</button>
-              </>}
-            </header>
-            <div className="project-strip" ref={strip}>
-            {project.images.map((src, index) => <img key={src} src={src} alt={`${project.title} — ${index + 1}`} width="960" height="600" loading="lazy" />)}
+        {job ? <div className="project-overlay__details">
+          <p id={summaryId}>{job.role}</p>
+          <h3>{vi ? 'Mình đã làm gì ở đây?' : 'What I worked on'}</h3>
+          <ul>{job.highlights.map(item => <li key={item}>{item}</li>)}</ul>
+          {job.lesson && <>
+            <h3>{vi ? 'Điều mình học được' : 'What I learned'}</h3>
+            <p>{job.lesson}</p>
+          </>}
+          <p className="project-overlay__tech">{job.tech.join(' / ')}</p>
+        </div> : <>
+          <p id={summaryId} className="project-overlay__summary">{project.summary}</p>
+          <button type="button" className="project-overlay__expand" aria-expanded={expanded} aria-controls={detailsId}
+            onClick={event => {
+              event.currentTarget.closest<HTMLElement>('[data-project-scroll]')?.scrollTo({ top: 0 })
+              setExpanded(value => !value)
+            }}>
+            {expanded ? data.ui.less : data.ui.more}<Icon name={expanded ? 'minus' : 'plus'} size={16} />
+          </button>
+          <div id={detailsId} className="project-overlay__details" inert={!expanded} aria-hidden={!expanded}>
+            <h3>{vi ? 'Ý tưởng' : 'The idea'}</h3>
+            <ContentBlocks blocks={project.details} />
+            <img className="project-overlay__image" src={project.image.src} alt={project.image.alt} width="960" height="600" />
+            <p className="project-overlay__tech">{project.techStack.join(' / ')}</p>
+            <h3>{data.ui.role}</h3><ContentBlocks blocks={project.role} />
+            <h3>{vi ? 'Một bài toán' : 'The challenge'}</h3><p>{project.challenge}</p>
+            <h3>{vi ? 'Nếu làm lại' : 'What I’d change'}</h3><p>{project.nextStep}</p>
+            <div className="project-overlay__links">
+              {project.liveUrl ? <a href={project.liveUrl} target="_blank" rel="noreferrer">{data.ui.live}<Icon size={15} /></a> : null}
+              {project.sourceCode ? <a href={project.sourceCode} target="_blank" rel="noreferrer">{data.ui.code}<Icon name="github" size={15} /></a> : null}
             </div>
-          </section> : null}
-        </div>
+            {project.images.length ? <section className="project-overlay__gallery" aria-label={data.ui.gallery}>
+              <header><h3>{data.ui.gallery}</h3>
+                {project.images.length > 1 && <>
+                  <button aria-label={vi ? 'Ảnh trước' : 'Previous image'} onClick={() => move(-1)}>←</button>
+                  <button aria-label={vi ? 'Ảnh sau' : 'Next image'} onClick={() => move(1)}>→</button>
+                </>}
+              </header>
+              <div className="project-strip" ref={strip}>
+              {project.images.map((src, index) => <img key={src} src={src} alt={`${project.title} — ${index + 1}`} width="960" height="600" loading="lazy" />)}
+              </div>
+            </section> : null}
+          </div>
+        </>}
       </div>
     </motion.div>
   </motion.div>

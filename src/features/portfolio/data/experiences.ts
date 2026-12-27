@@ -5,7 +5,7 @@ export const experiences: Record<Language, PortfolioExperience[]> = {
     {
       "company": "VinFast",
       "role": "Đang làm việc tại VinFast",
-      "period": "Hiện tại",
+      "period": "07/2026 - Now",
       "current": true,
       "logo": "/company/VinFast.png",
       "logoDark": "/company/VinFast-dark.png",
@@ -18,6 +18,7 @@ export const experiences: Record<Language, PortfolioExperience[]> = {
       "period": "04/2026 – 07/2026",
       "current": false,
       "logo": "/company/VSF.png",
+      "lesson": "Mình học được cách ngồi cùng đội kiểm thử, vẽ lại từng bước rồi mới chọn phần nào đáng để viết code tự động hóa.",
       "tech": [
         "Java",
         "Spring Boot",
@@ -39,7 +40,7 @@ export const experiences: Record<Language, PortfolioExperience[]> = {
     {
       "company": "VinFast",
       "role": "Currently working at VinFast",
-      "period": "Present",
+      "period": "07/2026 - Now",
       "current": true,
       "logo": "/company/VinFast.png",
       "logoDark": "/company/VinFast-dark.png",
@@ -52,6 +53,7 @@ export const experiences: Record<Language, PortfolioExperience[]> = {
       "period": "04/2026 – 07/2026",
       "current": false,
       "logo": "/company/VSF.png",
+      "lesson": "I learned to sit down with the testing team and map out each step before deciding which parts were worth automating.",
       "tech": [
         "Java",
         "Spring Boot",

@@ -8,6 +8,10 @@
   -webkit-font-smoothing: antialiased;
 }
 
+/* Hide the vertical track without changing scrolling or focus behavior. */
+:root, [data-project-scroll] { scrollbar-width: none; }
+:root::-webkit-scrollbar, [data-project-scroll]::-webkit-scrollbar { display: none; }
+
 body {
   margin: 0;
 }

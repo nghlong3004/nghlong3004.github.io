@@ -6,8 +6,9 @@ import { ContactView } from './views/ContactView'
 import { HomeView } from './views/HomeView'
 import { ProjectsView } from './views/ProjectsView'
 
-export function PortfolioScreen({ data, view, launch = false, compact = false, entryRevision = 0, expandedProject, onToggle, onNavigate, contactDraft, onContactDraftChange, contactValidation, onContactValidationChange, onContactFocusField, style }: {
+export function PortfolioScreen({ data, view, onOpenExperience, launch = false, compact = false, entryRevision = 0, expandedProject, onToggle, onNavigate, contactDraft, onContactDraftChange, contactValidation, onContactValidationChange, onContactFocusField, style }: {
   view: PortfolioView
+  onOpenExperience: (company: string) => void
   launch?: boolean
   compact?: boolean
   entryRevision?: number
@@ -21,7 +22,7 @@ export function PortfolioScreen({ data, view, launch = false, compact = false, e
       {view === 'home' ? <HomeView {...viewProps} />
         : view === 'about' ? <AboutView {...viewProps} />
         : view === 'projects' ? <ProjectsView {...viewProps} />
-        : view === 'work' ? <WorkView {...viewProps} />
+        : view === 'work' ? <WorkView {...viewProps} onOpenExperience={onOpenExperience} />
             : <ContactView {...viewProps} />}
     </div>
   )

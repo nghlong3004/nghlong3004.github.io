@@ -62,13 +62,13 @@ test('optional employer API stays generic and leaves clock/signal/fallback intac
   assert.deepEqual(bars.map(bar => bar.props.style.opacity), [1, 1, 1, .22, .22])
 })
 
-test('logo→signal→Wi-Fi→age stays in the last-child group across hardware and canonical copies', () => {
+test('logo→Wi-Fi→signal→age stays in the last-child group across hardware and canonical copies', () => {
   for (const port of [false, true]) for (const mode of ['fold', 'open']) for (const interactive of [false, true]) {
     const device = render({ employerLogo: logo }, port, mode, interactive)
     const groups = elements(device, el => Children.toArray(el.props.children).some(child => isValidElement(child) && child.props['data-ff-employer'] !== undefined))
     assert.ok(groups.length > 0)
     for (const group of groups) {
-      const [employer, signal, network, battery] = Children.toArray(group.props.children)
+      const [employer, network, signal, battery] = Children.toArray(group.props.children)
       assert.equal(group.props.style.gap, 6)
       assert.equal(employer.props['aria-label'], logo.label)
       assert.equal(employer.props.role, 'img')
@@ -200,7 +200,17 @@ test('fixed tint and missing dark variant have deterministic initial image prese
   assert.equal(images[0].props.style.display, 'block')
 })
 
-test('age remains caller-owned localized content, with no percentage or charge state', () => {
+test('battery fill follows the supplied fraction and leaves the age accessible', () => {
+  for (const [batteryLevel, fraction] of [[.21, .21], [1.5, 1], [-.1, 0], [NaN, 0]]) {
+    for (const battery of marked(render({ batteryLevel }), 'data-ff-battery')) {
+      const fill = marked(battery, 'data-ff-battery-fill')
+      assert.equal(fill[0]?.props.width ?? 0, 23 * fraction)
+      assert.equal(battery.props['aria-label'], age.batteryLabel)
+    }
+  }
+})
+
+test('age remains caller-owned localized content without a supplied level', () => {
   for (const [batteryText, batteryLabel] of [['21', '21 tuổi — không phải mức pin thiết bị'],
     ['22', 'Age 22 — not device battery level']]) {
     const battery = marked(render({ batteryText, batteryLabel }), 'data-ff-battery')[0]

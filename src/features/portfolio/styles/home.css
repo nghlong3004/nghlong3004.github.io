@@ -1,6 +1,7 @@
 .portfolio-screen .home-page { padding-top: 0; }
 .home-page p { max-width: 62ch; }
 .home-hero {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-inline: calc(-1 * var(--pf-padding));
@@ -22,6 +23,9 @@
   object-position: 50% 40%;
   mask-image: linear-gradient(to bottom, black 72%, rgb(0 0 0 / .9) 78%, rgb(0 0 0 / .1) 96%, transparent);
 }
+/* Reset status tint where the portrait fades back to the light page. */
+.home-hero__fade-end { position: absolute; inset: auto 0 0; height: 66px; pointer-events: none; }
+.portfolio-screen--compact .home-hero__fade-end { height: 32px; }
 .portfolio-screen .home-work { margin-top: calc(var(--pf-section-gap) / 2); }
 .home-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .portfolio-screen .home-action--quiet { background: var(--pf-surface); color: var(--pf-ink); }
@@ -32,14 +36,13 @@
 .home-section-heading > :first-child { min-width: 0; }
 .home-section-heading > button { flex-shrink: 0; }
 .home-projects { display: grid; gap: 40px; }
-.home-project { display: grid; grid-template-columns: 1.15fr 1fr; gap: 32px; align-items: center; min-width: 0; }
+.home-project { position: relative; display: grid; grid-template-columns: 1.15fr 1fr; gap: 32px; align-items: center; min-width: 0; }
 .home-project:nth-child(even) .home-project__media { grid-column: 2; grid-row: 1; }
 .home-project:nth-child(even) .home-project__copy { grid-column: 1; grid-row: 1; }
 .home-project__media { overflow: hidden; border-radius: 14px; min-width: 0; }
 .home-project__image { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--pf-surface); }
 .home-project__copy { min-width: 0; }
 .portfolio-screen .home-project__copy h3 { margin: 14px 0; }
-.home-project__copy .pf-action { margin-top: 22px; }
 .portfolio-screen .home-employers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; list-style: none; padding: 0; margin: 0; }
 .portfolio-screen .home-employers li { margin: 0; }
 .home-employer { display: flex; align-items: center; gap: 20px; min-width: 0; }

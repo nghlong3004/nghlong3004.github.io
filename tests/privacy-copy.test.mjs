@@ -23,7 +23,7 @@ function checkCurrentJob(data, language) {
   assert.ok(isDeepStrictEqual(current[0], {
     company: 'VinFast',
     role: employerFacts[language],
-    period: language === 'vi' ? 'Hiện tại' : 'Present',
+    period: '07/2026 - Now',
     current: true,
     logo: '/company/VinFast.png',
     logoDark: '/company/VinFast-dark.png',

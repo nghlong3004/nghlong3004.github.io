@@ -1,5 +1,4 @@
 import { MotionConfig } from 'motion/react'
-import { QuickView } from '../features/portfolio/components/QuickView'
 import { useEffect, useRef, useState } from 'react'
 import '../features/portfolio/styles/portfolio.css'
 import FoldfolioDevice from '../features/foldfolio/FoldfolioDevice'
@@ -19,6 +18,7 @@ import { isPortfolioNavigationNoop, resolvePortfolioDestination } from '../featu
 export default function App() {
   const { time, age, date } = useVietnamClock()
   const { language, setLanguage } = usePortfolioLanguage()
+  const [employer, setEmployer] = useState<string | null>(null)
   const [expandedProject, setExpandedProject] = useState<string | null>(null)
   const [contactDraft, setContactDraft] = useState<PortfolioContactDraft>({ name: '', email: '', message: '' })
   const [contactValidation, setContactValidation] = useState<PortfolioContactValidation>({ touched: {}, submitted: false })
@@ -29,7 +29,6 @@ export default function App() {
   useEffect(() => () => window.cancelAnimationFrame(entryFrame.current), [])
   const data = portfolio[language]
   const vi = language === 'vi'
-  const [quick, setQuick] = useState(false)
   const [motion, setMotion] = useState(() => typeof window === 'undefined' || !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
   const [notice, setNotice] = useState('')
   const noticeTimer = useRef(0)
@@ -51,22 +50,10 @@ export default function App() {
   }
   const changeLanguage = () => {
     setLanguage(vi ? 'en' : 'vi')
-    if (!quick) {
-      notify(vi ? 'English' : 'Tiếng Việt')
-    }
-  }
-  const quickView = () => {
-    setQuick(true)
-    setExpandedProject(null)
-    setNavigation({ view: 'home', revision: 0, entryRevision: 0, open: false })
-    window.scrollTo({ top: 0, behavior: 'instant' })
+    notify(vi ? 'English' : 'Tiếng Việt')
   }
   const hour = Number(time.slice(0, 2))
   const light = hour < 6 || hour >= 19 ? 'night' : hour < 11 ? 'morning' : hour < 17 ? 'day' : 'sunset'
-  if (quick) return <QuickView data={data} onLanguage={changeLanguage} onExit={() => {
-    window.scrollTo({ top: 0, behavior: 'instant' })
-    setQuick(false)
-  }} />
   const currentEmployer = data.experience.find(job => job.current)
   const navigate = (destination: string) => {
     const next = resolvePortfolioDestination(destination)
@@ -81,6 +68,7 @@ export default function App() {
   const returnToEntry = () => {
     window.cancelAnimationFrame(entryFrame.current)
     setExpandedProject(null)
+    setEmployer(null)
     setNavigation(current => ({ view: 'home', revision: current.revision, entryRevision: current.entryRevision, open: false }))
     window.scrollTo({ top: 0, behavior: motion ? 'smooth' : 'instant' })
     let attempts = 0
@@ -100,8 +88,8 @@ export default function App() {
     setExpandedProject(current => current === id ? null : id)
   }
   const focusContactField = (element: HTMLElement) => { deviceRef.current?.focusScreenElement(element) }
-  const screen = <PortfolioScreen key={navigation.revision} view={navigation.view} launch={navigation.open} entryRevision={navigation.entryRevision} data={data} expandedProject={expandedProject} onToggle={toggleProject} onNavigate={navigate} contactDraft={contactDraft} onContactDraftChange={changeContactDraft} contactValidation={contactValidation} onContactValidationChange={setContactValidation} onContactFocusField={focusContactField} />
-  const screenPortrait = <PortfolioScreen key={navigation.revision} view={navigation.view} launch={navigation.open} entryRevision={navigation.entryRevision} data={data} compact expandedProject={expandedProject} onToggle={toggleProject} onNavigate={navigate} contactDraft={contactDraft} onContactDraftChange={changeContactDraft} contactValidation={contactValidation} onContactValidationChange={setContactValidation} onContactFocusField={focusContactField} />
+  const screen = <PortfolioScreen onOpenExperience={setEmployer} key={navigation.revision} view={navigation.view} launch={navigation.open} entryRevision={navigation.entryRevision} data={data} expandedProject={expandedProject} onToggle={toggleProject} onNavigate={navigate} contactDraft={contactDraft} onContactDraftChange={changeContactDraft} contactValidation={contactValidation} onContactValidationChange={setContactValidation} onContactFocusField={focusContactField} />
+  const screenPortrait = <PortfolioScreen onOpenExperience={setEmployer} key={navigation.revision} view={navigation.view} launch={navigation.open} entryRevision={navigation.entryRevision} data={data} compact expandedProject={expandedProject} onToggle={toggleProject} onNavigate={navigate} contactDraft={contactDraft} onContactDraftChange={changeContactDraft} contactValidation={contactValidation} onContactValidationChange={setContactValidation} onContactFocusField={focusContactField} />
 
   return (
     <MotionConfig reducedMotion={motion ? 'never' : 'always'}>
@@ -113,24 +101,25 @@ export default function App() {
       <FoldfolioDevice
         ref={deviceRef}
         {...deviceConfig}
-        screenColor={navigation.view === 'about' || navigation.view === 'contact' ? '#171819' : deviceConfig.screenColor}
+        screenColor={navigation.view === 'work' || navigation.view === 'about' || navigation.view === 'contact' ? '#171819' : deviceConfig.screenColor}
         snapshotOnExit={false}
+        onFold={returnToEntry}
         motion={motion ? deviceConfig.motion : { ...deviceConfig.motion, smoothing: 1 }}
         screenMotion={motion ? deviceConfig.screenMotion : { ...deviceConfig.screenMotion, on: false, hover: false }}
         intro={{ on: motion }}
         screenNavigation={navigation.open ? { key: `${navigation.view}:${navigation.revision}`, target: navigation.target || 'view-root', instant: !motion } : undefined}
         status={{ ...deviceConfig.status, time, employerLogo: currentEmployer?.logo ? {
           src: currentEmployer.logo, srcOnDark: currentEmployer.logoDark, label: currentEmployer.role,
-        } : undefined, batteryText: String(age), batteryLabel: language === 'vi'
+        } : undefined, batteryText: String(age), batteryLevel: age / 100, batteryLabel: language === 'vi'
           ? `${age} tuổi — không phải mức pin thiết bị`
           : `Age ${age} — not device battery level` }}
         screen={screen}
         screenPortrait={screenPortrait}
         screenInteractive={screen}
         screenInteractivePortrait={screenPortrait}
-        screenOverlay={<ProjectOverlay data={data} projectId={expandedProject} onClose={() => setExpandedProject(null)} />}
-        cover={<PortfolioCover onLanguage={changeLanguage} onQuickView={quickView} date={date} time={time} data={data} onNavigate={navigate} />}
-        coverPortrait={<PortfolioCover onLanguage={changeLanguage} onQuickView={quickView} date={date} time={time} data={data} compact onNavigate={navigate} />}
+        screenOverlay={<ProjectOverlay data={data} projectId={expandedProject} employer={navigation.view === 'work' ? employer : null} onClose={() => { setExpandedProject(null); setEmployer(null) }} />}
+        cover={<PortfolioCover onLanguage={changeLanguage} date={date} time={time} data={data} onNavigate={navigate} />}
+        coverPortrait={<PortfolioCover onLanguage={changeLanguage} date={date} time={time} data={data} compact onNavigate={navigate} />}
         call={<PortfolioContact data={data} onReturnToEntry={returnToEntry} />}
         callPortrait={<PortfolioContact data={data} compact onReturnToEntry={returnToEntry} />}
         nav={<nav className="portfolio-nav" aria-label={language === 'vi' ? 'Điều hướng hồ sơ' : 'Portfolio views'}>

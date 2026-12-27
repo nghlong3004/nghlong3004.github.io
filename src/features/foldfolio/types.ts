@@ -20,6 +20,7 @@ export interface FoldfolioProps {
     screenOverlay?: React.ReactNode
     screenOverlayPortrait?: React.ReactNode
     screenNavigation?: { key: string; target?: string; instant?: boolean }
+    onFold?: () => void
     snapshotOnExit?: boolean
     cover?: React.ReactNode
     coverPortrait?: React.ReactNode
@@ -50,6 +51,7 @@ export interface FoldfolioProps {
         live: boolean
         tone: "auto" | "light" | "dark"
         batteryText?: string
+        batteryLevel?: number // Fraction from 0 to 1.
         batteryLabel?: string
         employerLogo?: { src: string; srcOnDark?: string; label: string }
     }

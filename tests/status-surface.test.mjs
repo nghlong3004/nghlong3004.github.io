@@ -165,7 +165,7 @@ test('90% content-width cutoff rejects narrow/hidden markers but preserves legac
   } finally { f.restore() }
 })
 
-test('Work actual markers scan light intro, shared dark current and past, then light footer without logo sampling', async () => {
+test('Work actual markers keep the entire timeline dark without logo sampling', async () => {
   const server = await createServer({ configFile: false, server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' })
   try {
     const { WorkView } = await server.ssrLoadModule('/src/features/portfolio/components/views/WorkView.tsx')
@@ -178,11 +178,11 @@ test('Work actual markers scan light intro, shared dark current and past, then l
     const marked = markup => /\bdata-ff-surface="true"/.test(markup ?? '')
     const f = useFixture()
     try {
-      const page = f.slot.append(new Element({ height: 2000, background: light, surface: marked(html.match(/<div\b[^>]*class="pf-page pf-work"[^>]*>/)?.[0]) }))
+      const page = f.slot.append(new Element({ height: 2000, background: dark, surface: marked(html.match(/<div\b[^>]*class="pf-page pf-work"[^>]*>/)?.[0]) }))
       const history = page.append(new Element({ top: 245, height: 800, background: dark, surface: marked(historyMarkup) }))
       const current = history.append(new Element({ top: 40, left: 32, width: 912, height: 146, surface: marked(currentMarkup) }))
       const currentHeader = current.append(new Element({ width: 912, height: 96 }))
-      const logo = portfolio.en.experience.find(job => job.current).logo
+      const logo = portfolio.en.experience.find(job => job.current).logoDark
       currentHeader.append(new Element({ width: 96, height: 96, background: light, tag: 'IMG', src: logo }))
       currentHeader.append(new Element({ left: 120, width: 792, height: 96 }))
       const past = history.append(new Element({ top: 266, left: 32, width: 912, height: 494, surface: marked(pastMarkup) }))
@@ -193,7 +193,7 @@ test('Work actual markers scan light intro, shared dark current and past, then l
       const sections = f.scan()
       const at = y => sections.filter(section => section.top <= y).at(-1)
       assert.deepEqual(sections.map(section => section.top), [0, 37, 282, 1137])
-      assert.deepEqual(ink(sections, 200), ['#111', '#111'], 'intro stays light')
+      assert.deepEqual(ink(sections, 200), ['#fff', '#fff'], 'intro stays dark')
       for (const y of [330, 500, 600, 900]) {
         assert.equal(at(y).top, 282, 'current, gap and past all inherit the actual history boundary')
         assert.equal(at(y).src, undefined, 'adjacent logo never becomes the left status source')
@@ -201,21 +201,21 @@ test('Work actual markers scan light intro, shared dark current and past, then l
         assert.equal(at(y).lum, luminance(dark))
         assert.equal(at(y).lumR, luminance(dark))
       }
-      assert.equal(at(1200).top, 1137, 'marked light footer resets the modeled scanner boundary')
-      assert.equal(at(1200).lum, luminance(light))
-      assert.equal(at(1200).lumR, luminance(light))
+      assert.equal(at(1200).top, 1137, 'marked dark footer resets the modeled scanner boundary')
+      assert.equal(at(1200).lum, luminance(dark))
+      assert.equal(at(1200).lumR, luminance(dark))
       const seededImageLum = { [logo]: 0.5 }
-      assert.deepEqual(ink(sections, 200, seededImageLum), ['#111', '#111'])
+      assert.deepEqual(ink(sections, 200, seededImageLum), ['#fff', '#fff'])
       assert.deepEqual(ink(sections, 330, seededImageLum), ['#fff', '#fff'])
       assert.deepEqual(ink(sections, 500, seededImageLum), ['#fff', '#fff'])
-      assert.deepEqual(ink(sections, 1200, seededImageLum), ['#111', '#111'])
+      assert.deepEqual(ink(sections, 1200, seededImageLum), ['#fff', '#fff'])
     } finally { f.restore() }
   } finally { await server.close() }
 })
 
 test('five actual views mark surface boundaries, not arbitrary cards or controls', () => {
   const expected = {
-    Home: ['pf-page home-page', 'home-hero', '', 'pf-section home-work', 'home-footer'],
+    Home: ['pf-page home-page', 'home-hero', '', 'home-hero__fade-end', 'pf-section home-work', 'home-footer'],
     Work: ['pf-page pf-work', 'work-footer'],
     Projects: ['pf-page pf-projects'],
     About: ['article:page', 'header:intro', 'div:dark-copy', 'div:portrait-media'],

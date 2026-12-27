@@ -29,7 +29,7 @@
 }
 .project-overlay__handle { height: 24px; flex: 0 0 24px; display: grid; place-items: center; }
 .project-overlay__handle span { width: 36px; height: 4px; border-radius: 999px; background: #b6b5b2; }
-.project-overlay__scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 29px 32px; scrollbar-width: thin; }
+.project-overlay__scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 29px 32px; }
 .project-overlay__header { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
 .project-overlay__sheet[data-expanded="true"] .project-overlay__header { position: sticky; top: -4px; z-index: 1; padding-block: 6px; background: var(--pf-ground, #e4e2dc); }
 .project-overlay__header h2 { margin: 0; font: 900 48px/.94 'Alumni Sans', sans-serif; }
@@ -67,3 +67,10 @@
   .project-overlay__header h2 { font-size: 32px; overflow-wrap: anywhere; }
   .project-icon { flex-basis: 36px; width: 36px; }
 }
+.project-overlay[data-work-detail] { --pf-ground: #242527; --pf-ink: #f4f3f0; }
+.project-overlay[data-work-detail] .project-overlay__close { background: #404145; }
+.project-overlay[data-work-detail] .project-overlay__close:focus-visible { outline-color: #f3cc16; }
+.project-overlay[data-work-detail] h3 { color: #f3cc16; }
+.project-overlay[data-work-detail] ul { list-style: disc; }
+.project-overlay[data-work-detail] li::marker { color: #b2b2ae; }
+.project-overlay[data-work-detail] .project-overlay__tech { color: #cececa; border-top: 1px solid #505155; padding-top: 18px; }

@@ -1,30 +1,46 @@
-.portfolio-screen .pf-work .pf-header { gap: 24px; }
-.portfolio-screen .pf-work .work-history { margin-top: 40px; background: var(--pf-dark); color: var(--pf-on-dark); margin-inline: calc(-1 * var(--pf-padding)); padding: 40px var(--pf-padding); }
-.portfolio-screen .pf-work .work-record { display: grid; gap: var(--pf-grid-gap); min-width: 0; }
-.portfolio-screen .pf-work .work-record + .work-record { margin-top: var(--pf-section-gap); }
-.portfolio-screen .pf-work .work-record__header { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: start; gap: 24px; }
-.portfolio-screen .pf-work .work-record__identity { display: grid; gap: 16px; min-width: 0; }
-.portfolio-screen .pf-work .work-record h2 { margin: 0; font: var(--pf-heading); letter-spacing: -.025em; }
-.portfolio-screen .pf-work .work-record h3 { margin: 0; font: var(--pf-card-title); letter-spacing: -.02em; }
-.portfolio-screen .pf-work .work-record__logo { display: block; width: 96px; height: 96px; object-fit: contain; background: var(--pf-ground); }
-.portfolio-screen .pf-work .work-record__details,
-.portfolio-screen .pf-work .work-record > p { margin-left: 120px; }
-.portfolio-screen .pf-work .work-record__details { display: grid; gap: 16px; max-width: 62ch; min-width: 0; }
-.portfolio-screen .pf-work .work-record > p { max-width: 62ch; }
-.portfolio-screen .pf-work .work-record ul { display: grid; gap: 16px; margin: 0; padding-left: 20px; }
-.portfolio-screen .pf-work .work-record li { margin: 0; }
-.portfolio-screen .pf-work .work-record__meta { font: 500 13px/1.45 var(--pf-body); overflow-wrap: anywhere; }
-.portfolio-screen .pf-work .work-record:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-.work-footer { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--pf-grid-gap); margin-top: var(--pf-section-gap); }
+.portfolio-screen[data-portfolio-view="work"], .portfolio-screen .pf-work { background: var(--pf-dark); color: var(--pf-on-dark); }
+.portfolio-screen .pf-work {
+  padding-inline: 8%;
+  /* Keep the clock and floating navigation legible while the timeline moves underneath. */
+  mask-image: linear-gradient(transparent 28px, black 52px, black calc(100% - 100px), transparent calc(100% - 64px));
+  mask-size: 100% var(--work-height, 100%);
+  mask-position: 0 var(--work-offset, 0px);
+  mask-repeat: no-repeat;
+}
+.portfolio-screen .pf-work .pf-header h1 { font-size: 68px; }
+.work-history { margin-top: 52px; }
+.work-record { position: relative; padding-left: 42px; }
+.work-record:not(:last-child) { padding-bottom: 64px; }
+.work-record::before, .work-record::after { content: ""; position: absolute; }
+.work-record:not(:last-child)::before { left: 6px; top: 30px; height: 100%; width: 2px; background: linear-gradient(var(--pf-accent) 0 0) top / 100% calc(100% * var(--work-progress, 0)) no-repeat, #454649; }
+.work-record::after { left: 0; top: 23px; width: 14px; height: 14px; border-radius: 50%; background: var(--pf-dark); border: 2px solid #a3a4a6; }
+.work-record--current::after { background: var(--pf-accent); border-color: var(--pf-accent); box-shadow: 0 0 0 5px #f3cc161c; }
+.work-record__header { display: flex; align-items: center; gap: 22px; }
+.work-record__logo { width: 60px; height: 60px; object-fit: contain; }
+.work-record__identity { display: flex; align-items: center; justify-content: space-between; flex: 1; gap: 12px; }
+.portfolio-screen .pf-work .work-record h2 { margin: 0; font: 900 46px/1 var(--pf-display); letter-spacing: -.02em; }
+.work-record__meta { font-size: 14px; font-variant-numeric: tabular-nums; color: #cbcbca; }
+.work-record--current .work-record__meta { color: var(--pf-accent); }
+.portfolio-screen .pf-work .work-record > p, .work-record__details { margin: 10px 0 0 82px; color: #d5d5d3; }
+.portfolio-screen .pf-work .work-record h3 { font: inherit; margin: 0; }
+.work-record .pf-detail-trigger { color: var(--pf-accent); }
+.work-record:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.work-footer { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--pf-grid-gap); margin-top: 120px; padding-top: 36px; border-top: 1px solid #414245; }
 .portfolio-screen .work-footer h2 { max-width: 14ch; margin: 0 0 16px; font: var(--pf-heading); letter-spacing: -.025em; text-wrap: balance; }
 .work-footer p { max-width: 50ch; }
 .work-footer .pf-action { flex-shrink: 0; }
-.portfolio-screen--compact .pf-work .work-history { margin-top: 32px; padding-block: 32px; }
-.portfolio-screen--compact .pf-work .work-record__header { grid-template-columns: 72px minmax(0, 1fr); gap: 16px; }
-.portfolio-screen--compact .pf-work .work-record__logo { width: 72px; height: 72px; }
-.portfolio-screen--compact .pf-work .work-record__details,
-.portfolio-screen--compact .pf-work .work-record > p { margin-left: 0; }
-.portfolio-screen--compact .pf-work .work-record__identity,
-.portfolio-screen--compact .pf-work .work-record__details,
-.portfolio-screen--compact .pf-work .work-record ul { gap: 12px; }
-.portfolio-screen--compact .work-footer { align-items: flex-start; flex-direction: column; }
+.portfolio-screen .pf-work .pf-action:focus-visible { outline-color: var(--pf-accent); }
+.portfolio-screen--compact .pf-work { padding-inline: var(--pf-padding); }
+.portfolio-screen--compact .pf-work .pf-header h1 { font-size: 52px; }
+.portfolio-screen--compact .work-history { margin-top: 40px; }
+.portfolio-screen--compact .work-record { padding-left: 30px; }
+.portfolio-screen--compact .work-record:not(:last-child) { padding-bottom: 48px; }
+.portfolio-screen--compact .work-record__header { min-height: 60px; gap: 12px; }
+.portfolio-screen--compact .work-record__logo { width: 44px; height: 44px; }
+.portfolio-screen--compact .work-record__identity { flex-direction: column; align-items: start; gap: 6px; }
+.portfolio-screen--compact .pf-work .work-record h2 { font-size: 32px; }
+.portfolio-screen--compact .pf-work .work-record > p, .portfolio-screen--compact .work-record__details { margin: 16px 0 0; }
+.portfolio-screen--compact .work-footer { margin-top: 96px; align-items: flex-start; flex-direction: column; }
+@media (prefers-reduced-motion: reduce) {
+  .work-record:not(:last-child)::before { background: #68696b; }
+}

@@ -4,12 +4,11 @@ import type { PortfolioData } from '../types'
 import { Portrait } from './Portrait'
 import { Icon } from './Icon'
 
-export function PortfolioCover({ data, time, date, compact = false, onNavigate, onLanguage, onQuickView, style }: {
+export function PortfolioCover({ data, time, date, compact = false, onNavigate, onLanguage, style }: {
   data: PortfolioData
   time: string
   date?: Date
   onLanguage?: () => void
-  onQuickView?: () => void
   compact?: boolean
   onNavigate: (section: string) => void
   style?: CSSProperties
@@ -21,7 +20,6 @@ export function PortfolioCover({ data, time, date, compact = false, onNavigate, 
     <div data-ui="" aria-label={data.profile.name} className={`portfolio-cover${compact ? ' portfolio-cover--compact' : ''}`} style={style}>
       <Portrait portrait={data.profile.portrait} className="portfolio-cover__portrait" />
       <div className="cover-controls">
-        <button type="button" onClick={onQuickView}>{data.ui.language === 'Ngôn ngữ' ? 'Xem nhanh' : 'Quick view'}</button>
         <button type="button" onClick={onLanguage} aria-label={data.ui.language === 'Ngôn ngữ' ? 'English' : 'Tiếng Việt'}>{data.ui.language === 'Ngôn ngữ' ? 'EN' : 'VI'}</button>
       </div>
       <header className="portfolio-cover__identity">

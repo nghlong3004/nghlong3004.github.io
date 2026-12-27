@@ -24,6 +24,18 @@ test('controlled device drawer exposes one localized dialog, real project conten
         for (const url of [project.liveUrl, project.sourceCode].filter(Boolean)) assert.ok(html.includes(url.replaceAll('&', '&amp;')))
         for (const label of [data.ui.role, data.ui.more]) assert.ok(html.includes(label))
       }
+      for (const job of data.experience) {
+        const detail = renderToStaticMarkup(createElement(ProjectOverlay, { data, projectId: null, employer: job.company, onClose() {} }))
+        if (job.current) {
+          assert.equal(detail, '')
+          continue
+        }
+        assert.match(detail, /role="dialog"/)
+        assert.match(detail, /data-expanded="true"/)
+        assert.ok(detail.includes(job.company) && detail.includes(job.role) && detail.includes(job.period))
+        for (const text of [...job.highlights, job.lesson, job.tech.join(' / ')]) assert.ok(detail.includes(text))
+        assert.doesNotMatch(detail, /project-strip|VinFast/)
+      }
       for (const projectId of [null, 'missing-project']) {
         assert.equal(renderToStaticMarkup(createElement(ProjectOverlay, { data, projectId, onClose() {} })), '')
       }

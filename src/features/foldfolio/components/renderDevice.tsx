@@ -65,6 +65,8 @@ export function renderDevice({
             : status.tone === "light"
               ? "#fff"
               : "#fff"
+    const level = status.batteryLevel
+    const charge = level !== undefined && Number.isFinite(level) ? Math.min(1, Math.max(0, level)) : 0
     const autoTint = status.tone !== "dark" && status.tone !== "light"
 
     const statusBar = (part: "all" | "left" | "right", interactive = false) =>
@@ -121,13 +123,6 @@ export function renderDevice({
                                 )}
                             </span>
                         )}
-                        {/* Center the painted bars (including their unequal heights), not just the SVG box. */}
-                        <svg data-ff-signal="" aria-hidden="true" width="21" height="14" viewBox="0 0 21 14" style={{ display: "block", flexShrink: 0 }}>
-                            {[4, 6, 8, 10, 12].map((height, index) => (
-                                <rect key={index} x={0.7 + index * 4.2} y={13 - height} width="2.8" height={height} rx=".7"
-                                    fill="currentColor" style={{ opacity: index < signalLevel ? 1 : 0.22, transition: "opacity .45s ease" }} />
-                            ))}
-                        </svg>
                         {/* Painted Wi-Fi bounds y=.75–13.25 balance around the same y=7 as the bars and age outline. */}
                         <svg data-ff-wifi="" aria-hidden="true" width="18" height="14" viewBox="0 0 18 14"
                             style={{ display: "block", flexShrink: 0 }}>
@@ -141,6 +136,13 @@ export function renderDevice({
                             ))}
                             <circle cx="9" cy="12" r="1.25" fill="currentColor" />
                         </svg>
+                        {/* Center the painted bars (including their unequal heights), not just the SVG box. */}
+                        <svg data-ff-signal="" aria-hidden="true" width="21" height="14" viewBox="0 0 21 14" style={{ display: "block", flexShrink: 0 }}>
+                            {[4, 6, 8, 10, 12].map((height, index) => (
+                                <rect key={index} x={0.7 + index * 4.2} y={13 - height} width="2.8" height={height} rx=".7"
+                                    fill="currentColor" style={{ opacity: index < signalLevel ? 1 : 0.22, transition: "opacity .45s ease" }} />
+                            ))}
+                        </svg>
                         {status.batteryText !== undefined ? (
                             <svg data-ff-battery="" width="30" height="14" viewBox="0 0 30 14"
                                 role="img" aria-label={status.batteryLabel || status.batteryText}
@@ -148,6 +150,8 @@ export function renderDevice({
                                 <rect x=".75" y=".75" width="25.5" height="12.5" rx="3.25"
                                     fill="none" stroke="currentColor" strokeWidth="1.5" />
                                 <rect x="28" y="4.5" width="2" height="5" rx="1" fill="currentColor" opacity="0.55" />
+                                {charge > 0 && <rect data-ff-battery-fill="" x="2" y="2" width={23 * charge} height="10" rx="1.5"
+                                    fill="currentColor" opacity=".48" />}
                                 <text x="13.5" y="7" textAnchor="middle" dominantBaseline="central"
                                     fontSize="11" fontWeight="600" style={{ fontVariantNumeric: "tabular-nums" }}
                                     fill="currentColor">

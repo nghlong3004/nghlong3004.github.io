@@ -2,7 +2,7 @@ import type { Language, PortfolioStory } from '../types'
 
 export const stories: Record<Language, PortfolioStory> = {
   "vi": {
-    "intro": "Mình là Long (Long cong đuôi, mình có hẳn 1 bài về tên là Long cong đuôi con ruồi đút đít, thằng Long thụt thịt con ruồi đút thêm). Mình thích kết bạn, nói chuyện ngoài những giờ làm việc, là 1 người nhiệt huyết, nếu bạn nhờ mình chắc chắn sẽ sắn tay áo lên làm dù nó khó tới đâu.",
+    "intro": "Mình là Long. Tên mình có hẳn một bài vè cơ đấy. “Long cong đuôi con ruồi đút đít, thằng Long thụt thịt con ruồi đút thêm.” Ngoài giờ làm, mình thích làm quen với bạn mới và ngồi tám chuyện. Ai nhờ gì, mình cũng sẵn lòng xắn tay áo vào làm. Gặp việc khó thì mình càng muốn thử.",
     "notes": [
       {
         "title": "Hôm ấy định ngủ sớm",
@@ -15,7 +15,7 @@ export const stories: Record<Language, PortfolioStory> = {
     ]
   },
   "en": {
-    "intro": "I’m Long. There’s a whole silly Vietnamese rhyme about my name, starting with “Long cong đuôi”. Outside work, I love meeting people and chatting. I get excited about taking things on, so if you ask me for help, I’ll roll up my sleeves, however hard it looks.",
+    "intro": "I’m Long. There’s a whole silly Vietnamese rhyme about my name, starting with “Long cong đuôi”. After work, I like meeting new people and chatting. If you need a hand, I’m happy to roll up my sleeves. The trickier it is, the more I want to give it a go.",
     "notes": [
       {
         "title": "So much for an early night",

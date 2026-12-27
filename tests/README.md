@@ -21,6 +21,7 @@ Add `tests/contact-view.test.mjs` when form rendering/state integration is affec
 | Native focus/selection/viewport integration | `screen-interaction.test.mjs` |
 | Project technology lists and assets | `technology-presentation.test.mjs` / `brand-icons.test.mjs` |
 | Mobile browser chrome / device sizing | `device-viewport.test.mjs`; `screen-interaction.test.mjs` and `screen-navigation.test.mjs` for resize/focus integration |
+| Pull to fold and mouse shortcut | `fold-gesture.test.mjs` and browser checks for touch, wheel and reload |
 | Engine lifecycle, navigation or scenes | Locate the matching file with `rg --files tests`; follow changed callers |
 
 View tests own their local content/actions; `portfolio-views` owns selection/composition. Run both when that boundary changes, not for every local edit. Vite SSR is needed for TSX/CSS imports; pure TypeScript helpers should import directly using Node type stripping.

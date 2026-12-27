@@ -24,13 +24,13 @@ src/features/foldfolio/   # Reusable device, public types, components, engine, h
 | Contact | `P/components/views/ContactView.tsx`, `P/lib/contactValidation.ts`, App state | [Contact](APP.md#contact) |
 | Project drawer | `P/components/kokonut/ProjectOverlay.tsx`, App state | [Drawer](APP.md#project-drawer) |
 | Social icons and technology assets | `P/lib/brandIcons.ts`, `public/technology/` | [Technology](PORTFOLIO.md#technology-presentation) |
-| Quick View, game, lighting | `src/app/App.tsx`, `P/components/QuickView.tsx`, `P/components/RainGame.tsx`, `P/styles/rain-game.css`, `src/app/styles/globals.css`, `P/styles/portfolio.css` | [Views](APP.md#views-and-navigation) |
+| Lighting | `src/app/App.tsx`, `src/app/styles/globals.css`, `P/styles/portfolio.css` | [Views](APP.md#views-and-navigation) |
 | Rain | `src/app/components/kokonut/RainGlassBackground.tsx`, `src/app/styles/globals.css`, `src/app/config/device.ts` | [Background](APP.md#rain-background) |
 | Vietnam clock/age | `P/hooks/useVietnamClock.ts`, `P/lib/vietnamTime.ts` | [Clock](APP.md#clock) |
 | Device settings/API | `src/app/config/device.ts`, `F/types.ts` | [API](DEVICE.md#api-and-integration) |
 | Focus/selection/navigation | `F/components/renderDevice.tsx`, `F/hooks/useSectionNavigation.ts`, `F/engine/navigation.ts` | [Interaction](DEVICE.md#interactive-surface-and-navigation) |
 | Cellular/Wi-Fi/status tint | `F/hooks/useSignalLevel.ts`, `F/components/renderDevice.tsx`, `F/engine/createFrameRenderer.ts` | [Status](DEVICE.md#status) |
-| Fold/scroll/geometry; mobile viewport | `F/FoldfolioDevice.tsx`, `F/hooks/useDeviceViewport.ts`, `F/config/constants.ts`, `F/engine/createFrameRenderer.ts` | [Engine](DEVICE.md#animation-and-lifecycle); touch uses stable `svh`, desktop uses live viewport height. |
+| Fold/scroll/geometry; mobile viewport | `F/FoldfolioDevice.tsx`, `F/hooks/useDeviceViewport.ts`, `useFoldGesture.ts`, `F/config/constants.ts`, `F/engine/createFrameRenderer.ts` | [Engine](DEVICE.md#animation-and-lifecycle); touch uses stable `svh`, desktop uses live viewport height. |
 | Intro/motion/snapshots/scenes | Relevant `F/hooks/usePageTransitions.ts`, `useAnimationLoop.ts`, `useScreenMotion.ts`, `useSceneImages.ts`; `F/engine/compositionMotion.ts`, `snapshots.ts`, `F/components/renderScenes.tsx` | [Engine](DEVICE.md#animation-and-lifecycle) |
 
 ## Supporting files

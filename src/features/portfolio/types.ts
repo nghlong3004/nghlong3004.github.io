@@ -77,6 +77,7 @@ export interface PortfolioExperience {
   logoDark?: string
   tech: string[]
   highlights: string[]
+  lesson?: string
 }
 
 export interface PortfolioHonor {

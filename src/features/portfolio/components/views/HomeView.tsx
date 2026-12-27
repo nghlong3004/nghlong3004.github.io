@@ -31,6 +31,7 @@ export function HomeView({ data, onNavigate, expandedProject, onToggle }: Portfo
       <div style={{ overflow: 'hidden' }} data-ff-surface><div data-framer-background-image-wrapper="true">
         <Portrait portrait={data.profile.portrait} className="home-hero__portrait" />
       </div></div>
+      <div className="home-hero__fade-end" data-ff-surface aria-hidden="true" />
     </header>
 
     <section className="pf-section home-work" data-ff-section="projects" data-ff-surface>
@@ -45,9 +46,13 @@ export function HomeView({ data, onNavigate, expandedProject, onToggle }: Portfo
           </div></div>
           <div className="home-project__copy">
             <p className="pf-meta">{project.category} · {project.year}</p>
-            <div data-framer-component-type="RichTextContainer"><h3 className="pf-card-title">{project.title}</h3></div>
+            <div className="pf-detail-title">
+              <div data-framer-component-type="RichTextContainer"><h3 className="pf-card-title">{project.title}</h3></div>
+              <button type="button" className="pf-detail-trigger" aria-label={`${copy.details}: ${project.title}`} aria-haspopup="dialog" aria-expanded={expandedProject === project.id} onClick={() => onToggle(project.id)}>
+                <Icon size={20} />
+              </button>
+            </div>
             <p>{project.summary}</p>
-            <button type="button" className="pf-action" aria-label={`${copy.details}: ${project.title}`} aria-haspopup="dialog" aria-expanded={expandedProject === project.id} onClick={() => onToggle(project.id)}>{copy.details}<Icon size={15} /></button>
           </div>
         </article>)}
       </div>
