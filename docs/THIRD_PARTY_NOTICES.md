@@ -28,15 +28,7 @@ LogoLoop at commit `e12c22192ac7b4b452c5e2feb9b586d74765d696`:
 The complete **MIT + Commons Clause** license is retained in
 `src/features/portfolio/components/reactbits/LICENSE.react-bits.txt`; this is not plain MIT.
 
-This portfolio uses a line-only adaptation: upstream list/node markup, hover scaling
-and CSS are retained; provider-scoped synchronization, layout-space measurement,
-keyboard-focus pause and lifecycle gating replace independent clocks. No visible pause
-control or bullet separator is rendered. Unused links,
-drag/advanced layouts and reduced-motion bypasses are omitted. Intro is a shared opacity
-intro rather than the full upstream staggered treatment. Current upstream does provide
-the advanced layouts/API; their omission here is deliberate. No React Bits package or
-additional animation framework is installed. Technology names come from public project
-data, with library logos or honest text fallback; logo use does not imply endorsement.
+The line-only adaptation was removed with the About technology list. The original license remains available for reference.
 
 ## Fonts
 

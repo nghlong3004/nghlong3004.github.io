@@ -18,5 +18,4 @@ Read only the section relevant to the change. Paths are under `src/features/port
 
 ## Technology presentation
 
-- Technology heading: VI `Công nghệ sử dụng`, one line; retain EN labels/display roles. Exclude OAuth2/JWT, WebSocket and A* Pathfinding only from project techStack presentation/derived loops, not narrative or past employment.
-- One TechnologyLoopProvider surrounds the device. Use unique public-project techStack labels, truthful logo mappings, shared phase/pause across copies, hover/focus/hidden/offscreen cleanup; no pause button, bullets or animation on every compact badge. Branded logos need genuine assets/provenance/licenses (including Playwright/promptfoo); generic concepts need no invented brand. Preserve full React Bits MIT + Commons Clause notice and documented line-only scope.
+- Exclude OAuth2/JWT, WebSocket and A* Pathfinding from project techStack lists only. Preserve the narrative, past employment, original logo assets, licenses and notices.

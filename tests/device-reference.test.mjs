@@ -89,6 +89,12 @@ test('overlay is one clipped screen child above nav, never duplicated across lea
       cRight: '0', cLeaf: '0', hingeBleed: 1, cAll: '0', Ro: 22, Hs: 642,
       navNode: React.createElement('nav', null, 'nav-marker'),
       screenOverlayNode: React.createElement('div', { role: 'dialog' }, 'overlay-marker'), signalLevel: 3, wifiLevel: 3 }
+    const graphite = renderToStaticMarkup(renderDevice({
+      ...base, finish: 'graphite', motionOn: true, screenInteractiveNode: base.screenNode,
+    }).device)
+    assert.match(graphite, /tabindex="-1" style="[^"]*outline:none/)
+    assert.match(graphite, /inset 0 1px 1px #ffffff52/)
+    assert.match(graphite, /--ff-screen-color 240ms ease-out/)
     for (const [mode, port] of [['fold', false], ['fold', true], ['open', false], ['open', true]]) {
       const markup = renderToStaticMarkup(renderDevice({ ...base, mode, port, land: !port }).device)
       assert.equal((markup.match(/data-ff-screen-overlay=""/g) || []).length, 1)

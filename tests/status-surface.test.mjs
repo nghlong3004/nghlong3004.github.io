@@ -219,7 +219,7 @@ test('five actual views mark surface boundaries, not arbitrary cards or controls
     Work: ['pf-page pf-work', 'work-footer'],
     Projects: ['pf-page pf-projects'],
     About: ['article:page', 'header:intro', 'div:dark-copy', 'div:portrait-media'],
-    Contact: ['contact-view', 'pf-page pf-page--dark contact-view__hero', 'pf-page contact-view__brief'],
+    Contact: ['contact-view', 'pf-page pf-page--dark contact-view__hero', 'pf-page pf-page--dark contact-view__brief'],
   }
   for (const [view, classes] of Object.entries(expected)) {
     const source = readFileSync(new URL(`../src/features/portfolio/components/views/${view}View.tsx`, import.meta.url), 'utf8')

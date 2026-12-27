@@ -146,7 +146,7 @@ test('active typography keeps Alumni display and Geist body, controls and metada
   for (const [selector, weight] of [
     ['.portfolio-screen .pf-page', 400], ['.portfolio-screen .pf-meta', 500],
     ['.portfolio-screen .pf-action', 500], ['.portfolio-nav', 500],
-    ['.contact-view__brief label', 500], ['.technology-loop__fallback', 600],
+    ['.contact-view__brief label', 500],
   ]) assert.match(fontAt(selector), new RegExp(`^${weight}\\b.*'Geist', sans-serif$`), selector)
 
   for (const { file, selector, body } of rules) {

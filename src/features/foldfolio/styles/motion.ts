@@ -6,6 +6,7 @@ export const EASE = "cubic-bezier(.16,1,.3,1)"
 export const LITE_CSS = `.ffm-lite *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}`
 
 export const MOTION_CSS = `
+@property --ff-screen-color { syntax: "<color>"; inherits: false; initial-value: transparent; }
 .ffm-on .ffm-t,.ffm-on .ffm-h,.ffm-on .ffm-i,.ffm-on .ffm-c{opacity:0}
 .ffm-hover a [data-framer-background-image-wrapper]{overflow:hidden}
 @media (hover: hover) and (pointer: fine){

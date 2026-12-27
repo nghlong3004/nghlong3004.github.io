@@ -1,13 +1,12 @@
 .portfolio-screen .about-view { padding: 0; }
 .portfolio-screen .about-view__hero { display: grid; grid-template-columns: 46.5% minmax(0, 1fr); min-height: 660px; background: var(--pf-dark); color: var(--pf-on-dark); }
 .portfolio-screen .about-view__media { grid-column: 1; grid-row: 1; overflow: hidden; }
-.portfolio-screen .about-view__portrait { height: 660px; object-position: 50% 46%; }
-.portfolio-screen .about-view__copy { grid-column: 2; grid-row: 1; padding: var(--pf-top) var(--pf-padding) 72px; display: flex; flex-direction: column; justify-content: center; gap: 24px; min-width: 0; }
+.portfolio-screen .about-view__portrait { height: 660px; object-position: 50% 46%; mask-image: linear-gradient(to right, black 60%, rgb(0 0 0 / .9) 69%, rgb(0 0 0 / .1) 94%, transparent); }
+.portfolio-screen .about-view__copy { grid-column: 2; grid-row: 1; padding: var(--pf-top) 40px 72px; display: flex; flex-direction: column; justify-content: center; gap: 24px; min-width: 0; }
 .portfolio-screen .about-view__introduction { display: grid; gap: 24px; }
 .portfolio-screen .about-view__introduction p { margin: 0; max-width: 62ch; }
 .portfolio-screen .about-view__actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.portfolio-screen--compact .about-view__hero { grid-template-columns: 1fr; }
-.portfolio-screen--compact .about-view__media { grid-column: auto; grid-row: auto; }
-.portfolio-screen--compact .about-view__portrait { height: 300px; object-position: 50% 68%; }
-.portfolio-screen--compact .about-view__copy { grid-column: auto; grid-row: auto; padding: var(--pf-top) var(--pf-padding) 40px; }
-.portfolio-screen .about-view__tools { padding: 26px var(--pf-padding) var(--pf-bottom); }
+.portfolio-screen--compact .about-view__hero { grid-template-columns: 1fr; min-height: 718px; grid-template-rows: 300px 1fr; }
+.portfolio-screen--compact .about-view__media { grid-column: 1; grid-row: 1; }
+.portfolio-screen--compact .about-view__portrait { height: 300px; object-position: 50% 68%; mask-image: linear-gradient(to bottom, black 65%, rgb(0 0 0 / .9) 72%, rgb(0 0 0 / .1) 94%, transparent); }
+.portfolio-screen--compact .about-view__copy { grid-column: 1; grid-row: 2; padding: 12px var(--pf-padding) var(--pf-bottom); }

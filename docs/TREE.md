@@ -23,7 +23,7 @@ src/features/foldfolio/   # Reusable device, public types, components, engine, h
 | Cover/notifications; reusable final | `P/components/PortfolioCover.tsx`, `P/data/labels.ts`; `P/components/PortfolioContact.tsx` | [Views](APP.md#views-and-navigation), [final](APP.md#about-and-reusable-final) |
 | Contact | `P/components/views/ContactView.tsx`, `P/lib/contactValidation.ts`, App state | [Contact](APP.md#contact) |
 | Project drawer | `P/components/kokonut/ProjectOverlay.tsx`, App state | [Drawer](APP.md#project-drawer) |
-| Technology loop/icons | `P/components/TechnologyLoop.tsx`, `reactbits/LogoLoop.tsx`; `P/hooks/useTechnologyLoop.tsx`, `technologyLoopController.ts`; `P/lib/{brandIcons,technologyIcons}.ts` | [Technology](PORTFOLIO.md#technology-presentation) |
+| Social icons and technology assets | `P/lib/brandIcons.ts`, `public/technology/` | [Technology](PORTFOLIO.md#technology-presentation) |
 | Quick View, game, lighting | `src/app/App.tsx`, `P/components/QuickView.tsx`, `P/components/RainGame.tsx`, `P/styles/rain-game.css`, `src/app/styles/globals.css`, `P/styles/portfolio.css` | [Views](APP.md#views-and-navigation) |
 | Rain | `src/app/components/kokonut/RainGlassBackground.tsx`, `src/app/styles/globals.css`, `src/app/config/device.ts` | [Background](APP.md#rain-background) |
 | Vietnam clock/age | `P/hooks/useVietnamClock.ts`, `P/lib/vietnamTime.ts` | [Clock](APP.md#clock) |

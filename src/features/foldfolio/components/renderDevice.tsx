@@ -7,13 +7,15 @@ import { Slot } from "./Slot"
 import { abs, fill } from "../styles/motion"
 
 export function renderDevice({
-    G, b, F, status, port, clock, R, halfW, halfH, Ws, mode, measureRef, screenNode, land, inner,
+    G, b, F, finish, motionOn, status, port, clock, R, halfW, halfH, Ws, mode, measureRef, screenNode, land, inner,
     screenColor, coverNode, rootRef, live, geo, callNode, cRight, cLeaf, hingeBleed, cAll, Ro, Hs,
     navNode, screenOverlayNode, screenInteractiveNode, onInteractiveFocus, signalLevel, wifiLevel,
 }: {
     G: Geometry
     b: number
     F: string[]
+    finish: FoldfolioProps["finish"]
+    motionOn: boolean
     status: FoldfolioProps["status"]
     port: boolean
     clock: string
@@ -48,8 +50,10 @@ export function renderDevice({
     // ---------------------------------------------------------------- styles
     const Ri = G.R - b
     const slabBg = `linear-gradient(145deg, ${F[2]} 0%, ${F[0]} 30%, ${F[1]} 55%, ${F[0]} 75%, ${F[3]} 100%)`
-    const slabShadow =
-        "inset 0 1px 1px rgba(255,255,255,.82), inset 0 -2px 2px rgba(0,0,0,.5), inset 1px 0 1px rgba(255,255,255,.6), inset -1px 0 1px rgba(0,0,0,.42)"
+    const backing = motionOn ? "var(--ff-screen-color)" : screenColor
+    const slabShadow = finish === "graphite"
+        ? "inset 0 1px 1px #ffffff52, inset 0 -2px 2px #0008, inset 1px 0 1px #ffffff3d, inset -1px 0 1px #0007"
+        : "inset 0 1px 1px rgba(255,255,255,.82), inset 0 -2px 2px rgba(0,0,0,.5), inset 1px 0 1px rgba(255,255,255,.6), inset -1px 0 1px rgba(0,0,0,.42)"
     const bezel = {
         background: "linear-gradient(145deg, #292a2b, #08090a 18%, #050506 76%, #191a1b)",
         boxShadow: "inset 0 1px 1px #000, inset 0 -1px 1px #ffffff40",
@@ -400,12 +404,13 @@ export function renderDevice({
                     ...insets(b, hinge, bleed),
                     borderRadius: inner(corners, b),
                     // Let the stationary screen supply the backing under the overlapped edge.
+                    ...motionOn && { "--ff-screen-color": screenColor },
                     background: bleed
-                        ? `linear-gradient(${land ? "90deg" : "180deg"}, ${screenColor} calc(100% - ${bleed}px), transparent calc(100% - ${bleed}px))`
-                        : screenColor,
+                        ? `linear-gradient(${land ? "90deg" : "180deg"}, ${backing} calc(100% - ${bleed}px), transparent calc(100% - ${bleed}px))`
+                        : backing,
                     overflow: "hidden",
                     contain: "paint",
-                    transition: refs ? cornerT : undefined,
+                    transition: [refs && cornerT, motionOn && "--ff-screen-color 240ms ease-out"].filter(Boolean).join(", ") || undefined,
                 }}
             >
                 {children}
@@ -548,6 +553,8 @@ export function renderDevice({
             tabIndex={screenInteractiveNode ? -1 : undefined}
             style={{
                 ...abs,
+                // Temporary focus target while folding. Its full rectangle extends past the closed device.
+                outline: "none",
                 left: -G.W / 2,
                 top: -G.H / 2,
                 width: G.W,

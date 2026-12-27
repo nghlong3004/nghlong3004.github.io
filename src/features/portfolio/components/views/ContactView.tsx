@@ -77,7 +77,7 @@ export function ContactView({ data, contactDraft, onContactDraftChange, contactV
         </div>
       </div>
     </section>
-    <section className="pf-page contact-view__brief" aria-labelledby={`${id}-brief`} data-ff-surface>
+    <section className="pf-page pf-page--dark contact-view__brief" aria-labelledby={`${id}-brief`} data-ff-surface>
       <div data-framer-component-type="RichTextContainer"><h2 id={`${id}-brief`}>{copy.brief}</h2></div>
       <p id={`${id}-explanation`}>{copy.explanation}</p>
       <form noValidate aria-labelledby={`${id}-brief`} aria-describedby={`${id}-explanation`} onSubmit={event => {
@@ -99,7 +99,7 @@ export function ContactView({ data, contactDraft, onContactDraftChange, contactV
         <label htmlFor={`${id}-message`}>{copy.message}</label>
         <textarea id={`${id}-message`} name="message" required rows={4} placeholder={copy.placeholder} {...accessibility('message')} value={contactDraft.message} onChange={event => onContactDraftChange('message', event.currentTarget.value)} />
         {errors.message && <p className="contact-view__error" id={`${id}-message-error`}>{errors.message}</p>}
-        <button className="pf-action" type="submit">{copy.submit}<Icon size={16} /></button>
+        <button className="pf-action pf-action--accent" type="submit">{copy.submit}<Icon size={16} /></button>
       </form>
     </section>
   </div>

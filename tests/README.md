@@ -19,7 +19,7 @@ Add `tests/contact-view.test.mjs` when form rendering/state integration is affec
 | View selection/App navigation/shared composition | `portfolio-views.test.mjs` |
 | Project drawer | `project-overlay.test.mjs` |
 | Native focus/selection/viewport integration | `screen-interaction.test.mjs` |
-| Technology display/controller | `technology-presentation.test.mjs` / `technology-loop.test.mjs`, according to the change |
+| Project technology lists and assets | `technology-presentation.test.mjs` / `brand-icons.test.mjs` |
 | Mobile browser chrome / device sizing | `device-viewport.test.mjs`; `screen-interaction.test.mjs` and `screen-navigation.test.mjs` for resize/focus integration |
 | Engine lifecycle, navigation or scenes | Locate the matching file with `rg --files tests`; follow changed callers |
 

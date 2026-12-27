@@ -5,7 +5,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createServer } from 'vite'
 
-test('About renders the bilingual introduction followed by the technology loop', async () => {
+test('About renders the bilingual introduction with the portrait and contact action only', async () => {
   const server = await createServer({ configFile: false, server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' })
   try {
     const { AboutView } = await server.ssrLoadModule('/src/features/portfolio/components/views/AboutView.tsx')
@@ -16,9 +16,8 @@ test('About renders the bilingual introduction followed by the technology loop',
       const html = renderToStaticMarkup(createElement(AboutView, { data, onNavigate() {}, expandedProject: null, onToggle() {}, workFilter: 'all', onWorkFilterChange() {}, contactDraft: { name: '', email: '', location: '', message: '' }, onContactDraftChange() {} }))
       const text = plain(html)
       assert.ok(text.includes(data.story.intro))
-      assert.equal((html.match(/data-technology-loop=/g) ?? []).length, 1)
+      assert.doesNotMatch(html, /data-technology-loop|<section/)
       assert.ok(!html.includes('about-employers') && !html.includes('about-honors'))
-      for (const technology of new Set(data.projects.flatMap(project => project.techStack))) assert.ok(text.includes(technology))
       assert.equal((html.match(/<h1/g) || []).length, 1)
       const portrait = html.indexOf('<img class="portfolio-portrait')
       assert.ok(portrait > html.indexOf('<h1'), 'Identity is read before the portrait')

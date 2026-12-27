@@ -1,4 +1,4 @@
-.portfolio-screen .contact-view { background: var(--pf-ground); color: var(--pf-ink); }
+.portfolio-screen .contact-view { background: var(--pf-dark); color: var(--pf-on-dark); color-scheme: dark; }
 .portfolio-screen .contact-view__hero.pf-page { display: block; padding: 0; }
 .contact-view__statement { display: flex; flex-direction: column; gap: 32px; min-height: 520px; padding: 72px var(--pf-padding); }
 .portfolio-screen[data-portfolio-view="contact"] .contact-view__hero h1 { margin: 0; font: var(--pf-title); letter-spacing: -.025em; text-transform: uppercase; }
@@ -20,12 +20,14 @@
 .contact-view__brief > p { max-width: 72ch; }
 .contact-view__brief form { display: grid; margin-top: 32px; }
 .contact-view__brief label { margin-bottom: 8px; font: 500 13px/1.45 var(--pf-body); }
-.contact-view__brief :is(input, textarea) { width: 100%; min-width: 0; min-height: 44px; padding: 12px; margin-bottom: 20px; border: 1px solid transparent; border-radius: 10px; background: var(--pf-surface); color: var(--pf-ink); font: 400 16px/1.6 var(--pf-body); }
+.contact-view__brief :is(input, textarea) { width: 100%; min-width: 0; min-height: 44px; padding: 12px; margin-bottom: 20px; border: 1px solid #797a7b; border-radius: 10px; background: #252629; color: var(--pf-on-dark); font: 400 16px/1.6 var(--pf-body); }
+.contact-view__brief textarea::placeholder { color: #bdbdbd; }
 .contact-view__brief textarea { resize: vertical; min-height: 112px; }
-.contact-view__brief :is(input, textarea):focus-visible { outline: 2px solid var(--pf-ink); outline-offset: 3px; }
-.contact-view__brief :is(input, textarea)[aria-invalid="true"] { border-color: var(--pf-ink); margin-bottom: 8px; }
-.contact-view__brief .contact-view__error { margin: 0 0 20px; color: var(--pf-ink); font: 500 13px/1.45 var(--pf-body); }
+.contact-view__brief :is(input, textarea):focus-visible { outline: 2px solid var(--pf-accent); outline-offset: 3px; }
+.contact-view__brief :is(input, textarea)[aria-invalid="true"] { border-color: #ffb4a9; margin-bottom: 8px; }
+.contact-view__brief .contact-view__error { margin: 0 0 20px; color: #ffb4a9; font: 500 13px/1.45 var(--pf-body); }
 .portfolio-screen .contact-view__brief button { width: 100%; min-height: 48px; }
+.portfolio-screen .contact-view .pf-action:focus-visible { outline-color: var(--pf-accent); }
 .contact-view__brief button:hover { opacity: .85; }
 .portfolio-screen--compact .contact-view__statement { min-height: 0; padding: 56px var(--pf-padding) 40px; gap: 28px; }
 .portfolio-screen--compact[data-portfolio-view="contact"] .contact-view__hero h1 { font-size: 52px; }

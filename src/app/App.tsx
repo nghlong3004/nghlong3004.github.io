@@ -9,7 +9,6 @@ import { PortfolioScreen } from '../features/portfolio/components/PortfolioScree
 import { PortfolioCover } from '../features/portfolio/components/PortfolioCover'
 import { PortfolioContact } from '../features/portfolio/components/PortfolioContact'
 import { ProjectOverlay } from '../features/portfolio/components/kokonut/ProjectOverlay'
-import { TechnologyLoopProvider } from '../features/portfolio/components/TechnologyLoop'
 import { portfolio } from '../features/portfolio/data/portfolio'
 import { usePortfolioLanguage } from '../features/portfolio/hooks/usePortfolioLanguage'
 import { useVietnamClock } from '../features/portfolio/hooks/useVietnamClock'
@@ -106,47 +105,46 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion={motion ? 'never' : 'always'}>
-      <TechnologyLoopProvider motion={motion}>
-        <div className="sky" data-light={light} />
-        {motion && <RainGlassBackground src={data.profile.portrait.src} rain={0.6} interactive={false} className="portfolio-rain" />}
-        <div className="atmosphere" data-light={light} />
-        <div role="status" aria-live="polite" aria-atomic="true" className="portfolio-view-announcement">{navigation.open && `${data.ui.current}: ${{ home: data.ui.home, work: data.ui.work, projects: data.ui.archive, about: data.ui.intro, contact: data.ui.contact }[navigation.view]}`}</div>
-        {notice && <div className="island" role="status">{notice}</div>}
-        <FoldfolioDevice
-          ref={deviceRef}
-          {...deviceConfig}
-          snapshotOnExit={false}
-          motion={motion ? deviceConfig.motion : { ...deviceConfig.motion, smoothing: 1 }}
-          screenMotion={motion ? deviceConfig.screenMotion : { ...deviceConfig.screenMotion, on: false, hover: false }}
-          intro={{ on: motion }}
-          screenNavigation={navigation.open ? { key: `${navigation.view}:${navigation.revision}`, target: navigation.target || 'view-root', instant: !motion } : undefined}
-          status={{ ...deviceConfig.status, time, employerLogo: currentEmployer?.logo ? {
-            src: currentEmployer.logo, srcOnDark: currentEmployer.logoDark, label: currentEmployer.role,
-          } : undefined, batteryText: String(age), batteryLabel: language === 'vi'
-            ? `${age} tuổi — không phải mức pin thiết bị`
-            : `Age ${age} — not device battery level` }}
-          screen={screen}
-          screenPortrait={screenPortrait}
-          screenInteractive={screen}
-          screenInteractivePortrait={screenPortrait}
-          screenOverlay={<ProjectOverlay data={data} projectId={expandedProject} onClose={() => setExpandedProject(null)} />}
-          cover={<PortfolioCover onLanguage={changeLanguage} onQuickView={quickView} date={date} time={time} data={data} onNavigate={navigate} />}
-          coverPortrait={<PortfolioCover onLanguage={changeLanguage} onQuickView={quickView} date={date} time={time} data={data} compact onNavigate={navigate} />}
-          call={<PortfolioContact data={data} onReturnToEntry={returnToEntry} />}
-          callPortrait={<PortfolioContact data={data} compact onReturnToEntry={returnToEntry} />}
-          nav={<nav className="portfolio-nav" aria-label={language === 'vi' ? 'Điều hướng hồ sơ' : 'Portfolio views'}>
-            {[
-              ['home', data.ui.home],
-              ['about', data.ui.intro],
-              ['projects', data.ui.archive],
-              ['work', data.ui.work],
-              ['contact', data.ui.contact],
-            ].map(([view, label]) => <button key={view} type="button" data-portfolio-destination={view} aria-current={navigation.view === view ? 'page' : undefined} onPointerDown={event => {
-              if (isPortfolioNavigationNoop(navigation, resolvePortfolioDestination(view), expandedProject)) event.preventDefault()
-            }} onClick={() => navigate(view)}>{label}</button>)}
-          </nav>}
-        />
-      </TechnologyLoopProvider>
+      <div className="sky" data-light={light} />
+      {motion && <RainGlassBackground src={data.profile.portrait.src} rain={0.6} interactive={false} className="portfolio-rain" />}
+      <div className="atmosphere" data-light={light} />
+      <div role="status" aria-live="polite" aria-atomic="true" className="portfolio-view-announcement">{navigation.open && `${data.ui.current}: ${{ home: data.ui.home, work: data.ui.work, projects: data.ui.archive, about: data.ui.intro, contact: data.ui.contact }[navigation.view]}`}</div>
+      {notice && <div className="island" role="status">{notice}</div>}
+      <FoldfolioDevice
+        ref={deviceRef}
+        {...deviceConfig}
+        screenColor={navigation.view === 'about' || navigation.view === 'contact' ? '#171819' : deviceConfig.screenColor}
+        snapshotOnExit={false}
+        motion={motion ? deviceConfig.motion : { ...deviceConfig.motion, smoothing: 1 }}
+        screenMotion={motion ? deviceConfig.screenMotion : { ...deviceConfig.screenMotion, on: false, hover: false }}
+        intro={{ on: motion }}
+        screenNavigation={navigation.open ? { key: `${navigation.view}:${navigation.revision}`, target: navigation.target || 'view-root', instant: !motion } : undefined}
+        status={{ ...deviceConfig.status, time, employerLogo: currentEmployer?.logo ? {
+          src: currentEmployer.logo, srcOnDark: currentEmployer.logoDark, label: currentEmployer.role,
+        } : undefined, batteryText: String(age), batteryLabel: language === 'vi'
+          ? `${age} tuổi — không phải mức pin thiết bị`
+          : `Age ${age} — not device battery level` }}
+        screen={screen}
+        screenPortrait={screenPortrait}
+        screenInteractive={screen}
+        screenInteractivePortrait={screenPortrait}
+        screenOverlay={<ProjectOverlay data={data} projectId={expandedProject} onClose={() => setExpandedProject(null)} />}
+        cover={<PortfolioCover onLanguage={changeLanguage} onQuickView={quickView} date={date} time={time} data={data} onNavigate={navigate} />}
+        coverPortrait={<PortfolioCover onLanguage={changeLanguage} onQuickView={quickView} date={date} time={time} data={data} compact onNavigate={navigate} />}
+        call={<PortfolioContact data={data} onReturnToEntry={returnToEntry} />}
+        callPortrait={<PortfolioContact data={data} compact onReturnToEntry={returnToEntry} />}
+        nav={<nav className="portfolio-nav" aria-label={language === 'vi' ? 'Điều hướng hồ sơ' : 'Portfolio views'}>
+          {[
+            ['home', data.ui.home],
+            ['about', data.ui.intro],
+            ['projects', data.ui.archive],
+            ['work', data.ui.work],
+            ['contact', data.ui.contact],
+          ].map(([view, label]) => <button key={view} type="button" data-portfolio-destination={view} aria-current={navigation.view === view ? 'page' : undefined} onPointerDown={event => {
+            if (isPortfolioNavigationNoop(navigation, resolvePortfolioDestination(view), expandedProject)) event.preventDefault()
+          }} onClick={() => navigate(view)}>{label}</button>)}
+        </nav>}
+      />
     </MotionConfig>
   )
 }

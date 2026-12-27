@@ -479,7 +479,7 @@ export default function FoldfolioDevice(props: FoldfolioProps) {
     }, [status.live, status.time, isCanvas])
 
     const { device } = renderDevice({
-        G, b, F, status, port, clock, R, halfW, halfH, Ws, mode, measureRef, screenNode, land,
+        G, b, F, finish: pick.finish, motionOn, status, port, clock, R, halfW, halfH, Ws, mode, measureRef, screenNode, land,
         inner, screenColor, coverNode, rootRef, live, geo, callNode, cRight, cLeaf, hingeBleed,
         cAll, Ro, Hs, navNode, screenOverlayNode, screenInteractiveNode,
         onInteractiveFocus: (event) => {

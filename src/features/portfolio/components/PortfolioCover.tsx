@@ -34,7 +34,7 @@ export function PortfolioCover({ data, time, date, compact = false, onNavigate, 
       </header>
       <div className="portfolio-notifications">
         {current && <button type="button" className="portfolio-notification" aria-label={`${data.ui.employmentNotificationTitle}. ${current.role}. ${data.ui.employmentNotificationSubtitle}`} onClick={() => onNavigate('job-current')}>
-          <span className="portfolio-notification__app"><img src={current.logo || `${import.meta.env.BASE_URL}LONG_Precision_L/favicon.svg`} alt="" width="28" height="28" /></span>
+          <span className="portfolio-notification__app"><img src={current.logoDark || current.logo || `${import.meta.env.BASE_URL}LONG_Precision_L/favicon.svg`} alt="" width="28" height="28" /></span>
           <span><strong>{data.ui.employmentNotificationTitle}</strong><span>{data.ui.employmentNotificationSubtitle}</span></span>
         </button>}
         <button type="button" className="portfolio-notification portfolio-note" onClick={() => onNavigate('about')}>

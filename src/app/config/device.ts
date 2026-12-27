@@ -4,9 +4,9 @@ import { formatVietnamTime } from '../../features/portfolio/lib/vietnamTime'
 export const deviceConfig = {
   mode: 'fold',
   scene: 'none',
-  finish: 'titanium',
+  finish: 'graphite',
   customFinish: '#C9D3E0',
-  screenColor: '#f5f6f4',
+  screenColor: '#e4e2dc',
   switcher: { show: false, bottom: 18 },
   status: { show: true, time: formatVietnamTime(), live: false, tone: 'auto' },
   layout: { orientation: 'auto', portraitBelow: 700, top: 10, bottom: 10, maxScale: 1.3, portraitWidth: 1 },
