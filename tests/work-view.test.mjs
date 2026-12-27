@@ -52,9 +52,9 @@ test('Work renders only real bilingual employment history and preserves the curr
           assert.ok(article.includes(`src="${job.logoDark ?? job.logo}" alt="" width="60" height="60"`))
           assert.ok(article.indexOf('<img ') < article.indexOf('work-record__identity'), 'original logo immediately precedes company identity')
         }
+        assert.ok(!article.includes(escape(job.role)), 'timeline rows omit the role description')
         if (!job.current) {
           assert.match(article, /work-record--past/)
-          assert.ok(article.includes(`<h3>${escape(job.role)}</h3>`), 'historical role follows company in the heading hierarchy')
           assert.ok(article.includes(escape(job.period)))
           assert.match(article, /aria-haspopup="dialog"/)
           for (const highlight of job.highlights) assert.ok(!article.includes(escape(highlight)))
@@ -62,13 +62,11 @@ test('Work renders only real bilingual employment history and preserves the curr
         } else {
           assert.match(article, /work-record--current/)
           assert.ok(article.includes('07/2026 - Now'))
-          assert.ok(article.includes(`<p>${escape(job.role)}</p>`), 'current fact is body copy, not a role heading')
         }
       }
       const current = html.match(/<article [^>]*data-ff-section="job-current"[^>]*>.*?<\/article>/g) || []
       assert.equal(current.length, 1)
       assert.match(current[0], /tabindex="-1" aria-label="VinFast"/)
-      assert.ok(current[0].includes(language === 'vi' ? 'Đang làm việc tại VinFast' : 'Currently working at VinFast'))
       assert.doesNotMatch(current[0], /<ul|<button|portfolio-tech|portfolio-meta/)
       assert.doesNotMatch(html, /<dialog|<dl|<dt|<form|aria-pressed|Count|pf-work__(?:filters|grid|index|metrics|contact)|data-ff-section="(?:project[^"]*|impact|honors|contact)"/)
       for (const project of data.projects) {

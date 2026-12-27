@@ -21,8 +21,6 @@
 .portfolio-screen .pf-work .work-record h2 { margin: 0; font: 900 46px/1 var(--pf-display); letter-spacing: -.02em; }
 .work-record__meta { font-size: 14px; font-variant-numeric: tabular-nums; color: #cbcbca; }
 .work-record--current .work-record__meta { color: var(--pf-accent); }
-.portfolio-screen .pf-work .work-record > p, .work-record__details { margin: 10px 0 0 82px; color: #d5d5d3; }
-.portfolio-screen .pf-work .work-record h3 { font: inherit; margin: 0; }
 .work-record .pf-detail-trigger { color: var(--pf-accent); }
 .work-record:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .work-footer { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--pf-grid-gap); margin-top: 120px; padding-top: 36px; border-top: 1px solid #414245; }
@@ -39,7 +37,6 @@
 .portfolio-screen--compact .work-record__logo { width: 44px; height: 44px; }
 .portfolio-screen--compact .work-record__identity { flex-direction: column; align-items: start; gap: 6px; }
 .portfolio-screen--compact .pf-work .work-record h2 { font-size: 32px; }
-.portfolio-screen--compact .pf-work .work-record > p, .portfolio-screen--compact .work-record__details { margin: 16px 0 0; }
 .portfolio-screen--compact .work-footer { margin-top: 96px; align-items: flex-start; flex-direction: column; }
 @media (prefers-reduced-motion: reduce) {
   .work-record:not(:last-child)::before { background: #68696b; }

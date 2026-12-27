@@ -54,9 +54,6 @@ export function ExperienceSection({ data, onOpen }: { data: PortfolioData; onOpe
               <p className="work-record__meta">{job.period}</p>
             </div>
           </header>
-          {job.current ? <p>{job.role}</p> : <div className="work-record__details">
-            <h3>{job.role}</h3>
-          </div>}
         </article>
       ))}
     </section>
