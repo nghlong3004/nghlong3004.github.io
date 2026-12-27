@@ -12,8 +12,8 @@ export function ProjectsView({ data, expandedProject, onToggle, onNavigate }: Po
         <p className="pf-meta">{vi ? 'Trò chơi · Công cụ · Web' : 'Games · Tools · Web'}</p>
       </div>
       <p className="pf-projects__intro">{vi
-        ? 'Từ game đặt bom đến trang luyện đề Olympic. Mở từng dự án để xem mình đã làm gì và muốn sửa gì tiếp.'
-        : 'A multiplayer game, an Olympiad practice site and two testing tools. Open a project to see what I built and what I’d change next.'}</p>
+        ? 'Mình từng làm game đặt bom, trang luyện đề Olympic và hai công cụ kiểm thử.'
+        : 'I built a multiplayer game, an Olympiad practice site and two testing tools.'}</p>
     </header>
 
     <section className="pf-projects__gallery" data-ff-section="projects" aria-label={data.ui.gallery}>
@@ -22,25 +22,24 @@ export function ProjectsView({ data, expandedProject, onToggle, onNavigate }: Po
         key={project.id}
         data-ff-section={`project-${project.id}`}
       >
-        <button
-          className="pf-projects__image"
-          type="button"
-          onClick={() => onToggle(project.id)}
-          aria-haspopup="dialog"
-          aria-expanded={expandedProject === project.id}
-          aria-label={`${data.ui.open}: ${project.title}`}
-        >
+        <div className="pf-projects__image">
           <div data-framer-background-image-wrapper="true" style={{ height: '100%' }}><img
-            src={project.image.src}
-            alt={project.image.alt}
+            src={project.images[0] ?? project.image.src}
+            alt={project.images[0] && project.images[0] !== project.image.src
+              ? `${vi ? 'Giao diện' : 'Screenshot of'} ${project.title}` : project.image.alt}
             loading="lazy"
             decoding="async"
           /></div>
-          <span className="pf-projects__open" aria-hidden="true">{data.ui.open}<Icon /></span>
-        </button>
+        </div>
         <figcaption>
-          <div className="pf-projects__caption"><h3 className="pf-card-title">{project.title}</h3><span className="pf-meta">{project.year}</span></div>
-          <p className="pf-meta pf-projects__category">{project.category}</p>
+          <div className="pf-detail-title">
+            <h3 className="pf-card-title">{project.title}</h3>
+            <button className="pf-detail-trigger" type="button" onClick={() => onToggle(project.id)}
+              aria-haspopup="dialog" aria-expanded={expandedProject === project.id} aria-label={`${data.ui.open}: ${project.title}`}>
+              <Icon size={20} />
+            </button>
+          </div>
+          <p className="pf-meta pf-projects__category">{project.category} · {project.year}</p>
           <p className="pf-projects__summary">{project.summary}</p>
         </figcaption>
       </figure>)}

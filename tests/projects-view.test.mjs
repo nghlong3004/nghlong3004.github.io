@@ -31,7 +31,7 @@ test('Projects gallery shows one primary image per project with unique targets a
       const images = all.filter(node => node.type === 'img')
       const titles = all.filter(node => node.type === 'h3')
       assert.deepEqual(titles.map(node => node.props.children), data.projects.map(project => project.title), 'each catalogue entry has a navigable project heading')
-      const expected = data.projects.map(project => project.image.src)
+      const expected = data.projects.map(project => project.images[0] ?? project.image.src)
       assert.equal(images.length, data.projects.length)
       assert.deepEqual(images.map(node => node.props.src), expected)
       for (const image of images) {
@@ -41,7 +41,8 @@ test('Projects gallery shows one primary image per project with unique targets a
       const buttons = all.filter(node => node.type === 'button' && node.props['aria-haspopup'] === 'dialog')
       assert.equal(buttons.length, images.length)
       buttons.forEach((button, index) => {
-        assert.ok(elements(button).some(node => node.type === 'span' && elements(node).some(child => child.props?.children?.includes?.(data.ui.open))), 'image controls carry a visible localized open instruction, not only an icon')
+        assert.equal(button.props.className, 'pf-detail-trigger')
+        assert.ok(!html.includes('pf-projects__open'))
         button.props.onClick()
         assert.equal(toggles.at(-1), data.projects[index].id)
       })

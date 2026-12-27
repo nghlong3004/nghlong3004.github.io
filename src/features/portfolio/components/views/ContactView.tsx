@@ -43,16 +43,16 @@ export function ContactView({ data, contactDraft, onContactDraftChange, contactV
     onBlur: () => touch(field),
   })
   const copy = vi ? {
-    write: 'Viết email', brief: 'Viết cho mình', name: 'Tên của bạn', email: 'Email',
+    brief: 'Viết email', name: 'Tên của bạn', email: 'Email',
     message: 'Lời nhắn',
     placeholder: 'Bạn muốn nhắn gì cho mình?',
-    explanation: 'Biểu mẫu mở ứng dụng email của bạn với bản nháp đã điền. Bạn xem lại rồi gửi từ đó. Trang này không gửi hay lưu thông tin lên máy chủ.',
+    explanation: 'Bạn sẽ xem lại bản nháp và gửi trong ứng dụng email của mình.',
     submit: 'Soạn email',
   } : {
-    write: 'Email me', brief: 'Write to me', name: 'Your name', email: 'Your email',
+    brief: 'Write an email', name: 'Your name', email: 'Your email',
     message: 'Message',
     placeholder: 'What’s on your mind?',
-    explanation: 'This form opens your mail app with a filled-in draft. Review and send it there. This page does not send or store your details on a server.',
+    explanation: 'Review the draft and send it in your mail app.',
     submit: 'Open email draft',
   }
   const words = data.ui.contactHeading.split(' ')
@@ -66,8 +66,7 @@ export function ContactView({ data, contactDraft, onContactDraftChange, contactV
         </header>
         <div className="contact-view__connections">
           <div className="contact-view__email-row">
-            <a className="contact-view__email" href={`mailto:${data.profile.email}`}>{data.profile.email}</a>
-            <a className="pf-action" href={`mailto:${data.profile.email}`}>{copy.write}<Icon size={15} /></a>
+            <a className="contact-view__email" href={`mailto:${data.profile.email}`}>{data.profile.email}<Icon size={18} /></a>
           </div>
           <div className="contact-view__socials">
             {data.links.filter(link => link.icon !== 'mail').map(link => <a key={link.url} className={`contact-view__social contact-view__social--${link.icon}`} href={link.url} target="_blank" rel="noreferrer" aria-label={link.label} title={link.label}>
@@ -97,7 +96,7 @@ export function ContactView({ data, contactDraft, onContactDraftChange, contactV
         <input id={`${id}-email`} name="email" type="email" autoComplete="email" required {...accessibility('email')} value={contactDraft.email} onChange={event => onContactDraftChange('email', event.currentTarget.value)} />
         {errors.email && <p className="contact-view__error" id={`${id}-email-error`}>{errors.email}</p>}
         <label htmlFor={`${id}-message`}>{copy.message}</label>
-        <textarea id={`${id}-message`} name="message" required rows={4} placeholder={copy.placeholder} {...accessibility('message')} value={contactDraft.message} onChange={event => onContactDraftChange('message', event.currentTarget.value)} />
+        <textarea id={`${id}-message`} name="message" required rows={3} placeholder={copy.placeholder} {...accessibility('message')} value={contactDraft.message} onChange={event => onContactDraftChange('message', event.currentTarget.value)} />
         {errors.message && <p className="contact-view__error" id={`${id}-message-error`}>{errors.message}</p>}
         <button className="pf-action pf-action--accent" type="submit">{copy.submit}<Icon size={16} /></button>
       </form>

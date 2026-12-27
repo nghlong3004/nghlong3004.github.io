@@ -18,11 +18,12 @@ test('controlled device drawer exposes one localized dialog, real project conten
         assert.ok(html.includes('aria-modal="true"'))
         assert.ok(html.includes(language === 'vi' ? 'Đóng dự án' : 'Close project'))
         assert.ok(html.includes(project.title) && html.includes(project.image.src))
-        assert.ok(html.includes('aria-expanded="false"') && html.includes('inert=""'))
+        assert.doesNotMatch(html, /project-overlay__expand|inert=""/)
+        assert.ok(html.includes(project.summary))
         assert.ok(html.includes(project.challenge) && html.includes(project.nextStep))
         for (const image of project.images) assert.ok(html.includes(image))
         for (const url of [project.liveUrl, project.sourceCode].filter(Boolean)) assert.ok(html.includes(url.replaceAll('&', '&amp;')))
-        for (const label of [data.ui.role, data.ui.more]) assert.ok(html.includes(label))
+        assert.ok(html.includes(data.ui.role))
       }
       for (const job of data.experience) {
         const detail = renderToStaticMarkup(createElement(ProjectOverlay, { data, projectId: null, employer: job.company, onClose() {} }))
@@ -31,7 +32,6 @@ test('controlled device drawer exposes one localized dialog, real project conten
           continue
         }
         assert.match(detail, /role="dialog"/)
-        assert.match(detail, /data-expanded="true"/)
         assert.ok(detail.includes(job.company) && detail.includes(job.role) && detail.includes(job.period))
         for (const text of [...job.highlights, job.lesson, job.tech.join(' / ')]) assert.ok(detail.includes(text))
         assert.doesNotMatch(detail, /project-strip|VinFast/)
@@ -48,7 +48,7 @@ test('drawer stays device-local, preserves upstream easing and cleans its modal 
   const css = await readFile(new URL('../src/features/portfolio/styles/project-overlay.css', import.meta.url), 'utf8')
   assert.ok(!source.includes('createPortal') && !source.includes('useReducedMotion'))
   assert.ok(source.includes('[0.23, 1, 0.32, 1]'))
-  assert.ok(css.includes('cubic-bezier(.32,.72,0,1)'))
+  assert.ok(source.includes("height: 'calc(100% - 64px)'"))
   assert.ok(css.includes('position: absolute') && css.includes('inset: 0'))
   assert.ok(source.includes("'[data-ff-screen-overlay]'"))
   assert.ok(source.includes('cancelAnimationFrame(frame)') && source.includes('observer.disconnect()'))

@@ -102,8 +102,8 @@ omitted; the reusable component remains. React Bits components have not been cop
 `ProjectOverlay.tsx` adapts the official Smooth Drawer v2.0.0 (2026-10-16),
 by @dorianbaffier: https://kokonutui.com/docs/navigation/smooth-drawer and
 https://kokonutui.com/r/smooth-drawer.json.
-The pill handle, rounded bottom sheet, two-height peek/details interaction and
-`cubic-bezier(.23,1,.32,1)` / `cubic-bezier(.32,.72,0,1)` easing are retained.
+The pill handle, rounded bottom sheet and `cubic-bezier(.23,1,.32,1)` easing
+are retained. The sheet opens directly to the detailed view.
 Checkout items, delivery and payment are replaced by existing portfolio project
 details, role, gallery and real links. The uninstalled shadcn/Vaul body-oriented
 drawer is replaced by an absolute in-device React/Motion shell with local focus,

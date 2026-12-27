@@ -121,8 +121,6 @@ export interface PortfolioLabels {
   contact: string
   open: string
   explore: string
-  more: string
-  less: string
   live: string
   code: string
   role: string

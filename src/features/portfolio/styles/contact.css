@@ -1,14 +1,24 @@
-.portfolio-screen .contact-view { background: var(--pf-dark); color: var(--pf-on-dark); color-scheme: dark; }
-.portfolio-screen .contact-view__hero.pf-page { display: block; padding: 0; }
-.contact-view__statement { display: flex; flex-direction: column; gap: 32px; min-height: 520px; padding: 72px var(--pf-padding); }
+.portfolio-screen .contact-view {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 8%;
+  padding: var(--pf-top) 6% 106px;
+  background: var(--pf-dark);
+  color: var(--pf-on-dark);
+  color-scheme: dark;
+}
+.portfolio-screen .contact-view .pf-page { padding: 0; min-width: 0; }
+.contact-view__statement { display: flex; flex-direction: column; gap: 28px; }
 .portfolio-screen[data-portfolio-view="contact"] .contact-view__hero h1 { margin: 0; font: var(--pf-title); letter-spacing: -.025em; text-transform: uppercase; }
 .contact-view__hero h1 span { display: block; color: var(--pf-accent); }
 .portfolio-screen .contact-view__statement .pf-header { gap: 24px; }
 .contact-view__statement p { max-width: 36ch; }
-.contact-view__connections { display: grid; gap: 18px; }
-.contact-view__email-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; }
-.contact-view__email { font: 400 16px/1.6 var(--pf-body); overflow-wrap: anywhere; }
-.contact-view__socials { display: flex; flex-wrap: nowrap; justify-content: center; gap: 12px; }
+.contact-view__connections { display: grid; gap: 14px; }
+.contact-view__email-row { display: flex; align-items: center; flex-wrap: wrap; }
+.contact-view__email { display: inline-flex; gap: 8px; min-height: 44px; align-items: center; font: 400 16px/1.6 var(--pf-body); overflow-wrap: anywhere; }
+.contact-view__email svg { color: var(--pf-accent); }
+.contact-view__socials { display: flex; flex-wrap: nowrap; gap: 12px; }
 .contact-view__socials a { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 44px; min-height: 44px; border-radius: 999px; background: var(--pf-ground); }
 .portfolio-screen .contact-view__social--github { color: #181717; }
 .portfolio-screen .contact-view__social--linkedin { color: #0a66c2; }
@@ -16,18 +26,21 @@
 .portfolio-screen .contact-view__social--facebook { color: #0866ff; }
 .contact-view__connections a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .portfolio-screen .contact-view__connections a:focus-visible { outline-color: var(--pf-accent); }
-.portfolio-screen .contact-view__brief h2 { font: var(--pf-heading); text-transform: uppercase; margin: 0 0 24px; }
-.contact-view__brief > p { max-width: 72ch; }
-.contact-view__brief form { display: grid; margin-top: 32px; }
+.portfolio-screen .contact-view__brief h2 { font: 900 38px/1 var(--pf-display); text-transform: uppercase; margin: 0 0 10px; }
+.contact-view__brief > p { font-size: 14px; line-height: 1.45; color: #cbcbca; }
+.contact-view__brief form { display: grid; margin-top: 14px; }
 .contact-view__brief label { margin-bottom: 8px; font: 500 13px/1.45 var(--pf-body); }
-.contact-view__brief :is(input, textarea) { width: 100%; min-width: 0; min-height: 44px; padding: 12px; margin-bottom: 20px; border: 1px solid #797a7b; border-radius: 10px; background: #252629; color: var(--pf-on-dark); font: 400 16px/1.6 var(--pf-body); }
+.contact-view__brief :is(input, textarea) { width: 100%; min-width: 0; min-height: 44px; padding: 10px 12px; margin-bottom: 16px; border: 1px solid #797a7b; border-radius: 10px; background: #252629; color: var(--pf-on-dark); font: 400 16px/1.6 var(--pf-body); }
 .contact-view__brief textarea::placeholder { color: #bdbdbd; }
-.contact-view__brief textarea { resize: vertical; min-height: 112px; }
+.contact-view__brief textarea { resize: vertical; min-height: 100px; }
 .contact-view__brief :is(input, textarea):focus-visible { outline: 2px solid var(--pf-accent); outline-offset: 3px; }
-.contact-view__brief :is(input, textarea)[aria-invalid="true"] { border-color: #ffb4a9; margin-bottom: 8px; }
-.contact-view__brief .contact-view__error { margin: 0 0 20px; color: #ffb4a9; font: 500 13px/1.45 var(--pf-body); }
+.contact-view__brief :is(input, textarea)[aria-invalid="true"] { border-color: #ffb4a9; margin-bottom: 4px; }
+.contact-view__brief .contact-view__error { margin: 0 0 6px; color: #ffb4a9; font: 500 13px/1.45 var(--pf-body); }
 .portfolio-screen .contact-view__brief button { width: 100%; min-height: 48px; }
 .portfolio-screen .contact-view .pf-action:focus-visible { outline-color: var(--pf-accent); }
 .contact-view__brief button:hover { opacity: .85; }
-.portfolio-screen--compact .contact-view__statement { min-height: 0; padding: 56px var(--pf-padding) 40px; gap: 28px; }
+.portfolio-screen--compact .contact-view { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: var(--pf-top) var(--pf-padding) var(--pf-bottom); }
+.portfolio-screen--compact .contact-view__statement, .portfolio-screen--compact .contact-view__statement .pf-header { gap: 16px; }
+.portfolio-screen--compact .contact-view__connections { gap: 8px; }
+.portfolio-screen--compact .contact-view__brief.pf-page { border-top: 1px solid #414245; padding-top: 28px; }
 .portfolio-screen--compact[data-portfolio-view="contact"] .contact-view__hero h1 { font-size: 52px; }

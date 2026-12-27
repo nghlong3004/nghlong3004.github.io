@@ -2,9 +2,9 @@
  * Adapted from Kokonut UI Smooth Drawer v2.0.0 by @dorianbaffier (MIT).
  * https://kokonutui.com/r/smooth-drawer.json
  * Device-local Motion shell replaces Vaul/body portal; checkout becomes project content.
- * Rounded sheet, pill handle, two snap heights and upstream easing are retained.
+ * Rounded sheet, pill handle and upstream opening easing are retained.
  */
-import { useEffectEvent, useId, useLayoutEffect, useRef, useState } from 'react'
+import { useEffectEvent, useId, useLayoutEffect, useRef } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import type { PortfolioData, PortfolioExperience, PortfolioProject } from '../../types'
 import { ContentBlocks } from '../ContentBlocks'
@@ -42,7 +42,6 @@ function DetailSheet({ data, project, job, onClose }: {
   data: PortfolioData
   onClose: () => void
 } & ({ project: PortfolioProject; job?: never } | { job: PortfolioExperience; project?: never })) {
-  const [expanded, setExpanded] = useState(Boolean(job))
   const rootRef = useRef<HTMLDivElement>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
@@ -59,7 +58,6 @@ function DetailSheet({ data, project, job, onClose }: {
   const close = useEffectEvent(onClose)
   const titleId = `${prefix}-title`
   const summaryId = `${prefix}-summary`
-  const detailsId = `${prefix}-details`
   // Existing labels are the language signal; no storage or independent language state.
   const closeLabel = job ? (vi ? 'Đóng chi tiết công việc' : 'Close work details') : (vi ? 'Đóng dự án' : 'Close project')
 
@@ -206,8 +204,8 @@ function DetailSheet({ data, project, job, onClose }: {
     initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3, ease: EASE_OUT }}>
     <div className="project-overlay__backdrop" onClick={onClose} aria-hidden="true" />
     <motion.div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={titleId} aria-describedby={summaryId}
-      tabIndex={-1} className="project-overlay__sheet" data-expanded={expanded}
-      initial={{ scale: 0.16 }} animate={{ scale: 1, height: expanded ? 'calc(100% - 64px)' : '240px' }}
+      tabIndex={-1} className="project-overlay__sheet"
+      initial={{ scale: 0.16 }} animate={{ scale: 1, height: 'calc(100% - 64px)' }}
       exit={{ scale: 0.16 }} transition={{ duration: 0.32, ease: EASE_OUT }}>
       <div className="project-overlay__handle" aria-hidden="true"><span /></div>
       <div className="project-overlay__scroll" data-project-scroll="">
@@ -232,26 +230,8 @@ function DetailSheet({ data, project, job, onClose }: {
           <p className="project-overlay__tech">{job.tech.join(' / ')}</p>
         </div> : <>
           <p id={summaryId} className="project-overlay__summary">{project.summary}</p>
-          <button type="button" className="project-overlay__expand" aria-expanded={expanded} aria-controls={detailsId}
-            onClick={event => {
-              event.currentTarget.closest<HTMLElement>('[data-project-scroll]')?.scrollTo({ top: 0 })
-              setExpanded(value => !value)
-            }}>
-            {expanded ? data.ui.less : data.ui.more}<Icon name={expanded ? 'minus' : 'plus'} size={16} />
-          </button>
-          <div id={detailsId} className="project-overlay__details" inert={!expanded} aria-hidden={!expanded}>
-            <h3>{vi ? 'Ý tưởng' : 'The idea'}</h3>
-            <ContentBlocks blocks={project.details} />
-            <img className="project-overlay__image" src={project.image.src} alt={project.image.alt} width="960" height="600" />
-            <p className="project-overlay__tech">{project.techStack.join(' / ')}</p>
-            <h3>{data.ui.role}</h3><ContentBlocks blocks={project.role} />
-            <h3>{vi ? 'Một bài toán' : 'The challenge'}</h3><p>{project.challenge}</p>
-            <h3>{vi ? 'Nếu làm lại' : 'What I’d change'}</h3><p>{project.nextStep}</p>
-            <div className="project-overlay__links">
-              {project.liveUrl ? <a href={project.liveUrl} target="_blank" rel="noreferrer">{data.ui.live}<Icon size={15} /></a> : null}
-              {project.sourceCode ? <a href={project.sourceCode} target="_blank" rel="noreferrer">{data.ui.code}<Icon name="github" size={15} /></a> : null}
-            </div>
-            {project.images.length ? <section className="project-overlay__gallery" aria-label={data.ui.gallery}>
+          <div className="project-overlay__details">
+            {project.images.some(src => src !== project.image.src) ? <section className="project-overlay__gallery" aria-label={data.ui.gallery}>
               <header><h3>{data.ui.gallery}</h3>
                 {project.images.length > 1 && <>
                   <button aria-label={vi ? 'Ảnh trước' : 'Previous image'} onClick={() => move(-1)}>←</button>
@@ -259,9 +239,21 @@ function DetailSheet({ data, project, job, onClose }: {
                 </>}
               </header>
               <div className="project-strip" ref={strip}>
-              {project.images.map((src, index) => <img key={src} src={src} alt={`${project.title} — ${index + 1}`} width="960" height="600" loading="lazy" />)}
+                {project.images.map((src, index) => <img key={src} src={src} alt={`${project.title} — ${index + 1}`} width="960" height="540" loading="lazy" />)}
               </div>
             </section> : null}
+            <div className="project-overlay__copy">
+              <h3>{vi ? 'Ý tưởng' : 'The idea'}</h3>
+              <ContentBlocks blocks={project.details} />
+              <p className="project-overlay__tech">{project.techStack.join(' / ')}</p>
+              <h3>{data.ui.role}</h3><ContentBlocks blocks={project.role} />
+              <h3>{vi ? 'Một bài toán' : 'The challenge'}</h3><p>{project.challenge}</p>
+              <h3>{vi ? 'Nếu làm lại' : 'What I’d change'}</h3><p>{project.nextStep}</p>
+              <div className="project-overlay__links">
+                {project.liveUrl ? <a href={project.liveUrl} target="_blank" rel="noreferrer">{data.ui.live}<Icon size={15} /></a> : null}
+                {project.sourceCode ? <a href={project.sourceCode} target="_blank" rel="noreferrer">{data.ui.code}<Icon name="github" size={15} /></a> : null}
+              </div>
+            </div>
           </div>
         </>}
       </div>
